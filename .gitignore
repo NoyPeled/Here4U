@@ -1,40 +1,30 @@
-# Dependencies
+# Node
 node_modules/
 frontend/node_modules/
+frontend/dist/
 
-# Python virtual environments
+# Python
 .venv/
 venv/
 backend/backend_fastapi/.venv/
-
-# Python cache
 __pycache__/
 *.pyc
-*.pyo
-*.pyd
 
-# Build outputs
-dist/
-build/
-frontend/dist/
-
-# Environment and secrets
+# Secrets and environment
 .env
-*.env
 .env.*
+!.env.example
+!backend/backend_fastapi/.env.example
 secrets/
 backend/backend_fastapi/secrets/
 *.key
 *.pem
-*serviceAccount*.json
-*firebase*.json
 *credentials*.json
+*firebase*.json
+*serviceAccount*.json
 
 # Logs
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
 
 # OS / IDE
 .DS_Store
@@ -43,11 +33,6 @@ Thumbs.db
 .idea/
 
 # Temporary files
+*.zip
 *.tmp
 *.bak
-*.zip
-
-# Project documents - optional, not code
-*.docx
-*.pptx
-*.pdf
