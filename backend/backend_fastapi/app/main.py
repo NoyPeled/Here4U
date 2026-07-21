@@ -1,5 +1,6 @@
 import joblib
 import pandas as pd
+import logging
 
 model = joblib.load("app/match_model.pkl")
 model_columns = list(model.feature_names_in_)
@@ -9,7 +10,7 @@ from datetime import datetime
 from typing import Optional, Any
 
 from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
@@ -17,6 +18,8 @@ import firebase_admin
 from firebase_admin import credentials, firestore
 
 from app.ai_utils import calculate_ai_score
+
+logger = logging.getLogger(__name__)
 
 load_dotenv()
 
@@ -124,6 +127,13 @@ class UpdateRequestStatus(BaseModel):
 
 # ====== פונקציות עזר ======
 def haversine_km(lat1, lng1, lat2, lng2):
+    """
+    Calculate the geographic distance in kilometers between two GPS coordinates.
+
+    The system uses the Haversine formula instead of an external maps API.
+    This keeps the prototype independent from paid external services and allows
+    the matching engine to calculate distance directly from latitude/longitude values.
+    """
     R = 6371.0
     phi1 = math.radians(lat1)
     phi2 = math.radians(lat2)
@@ -136,6 +146,205 @@ def haversine_km(lat1, lng1, lat2, lng2):
     c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
 
     return R * c
+
+
+def validate_coordinates(lat, lng, source_name="location"):
+    """
+    Validate latitude and longitude values before using them in distance calculation.
+    """
+    if lat is None or lng is None:
+        raise ValueError(f"{source_name} is missing latitude or longitude")
+
+    try:
+        lat = float(lat)
+        lng = float(lng)
+    except (TypeError, ValueError):
+        raise ValueError(f"{source_name} latitude and longitude must be numeric")
+
+    if not (-90 <= lat <= 90):
+        raise ValueError(f"{source_name} latitude must be between -90 and 90")
+
+    if not (-180 <= lng <= 180):
+        raise ValueError(f"{source_name} longitude must be between -180 and 180")
+
+    return lat, lng
+
+
+def get_urgency_numeric(urgency):
+    """
+    Convert textual urgency values from the UI into numeric values for the model.
+    """
+    urgency_map = {
+        "low": 1,
+        "medium": 2,
+        "high": 3,
+        "fast": 3,
+        "נמוך": 1,
+        "בינוני": 2,
+        "גבוה": 3,
+        "גבוהה": 3,
+    }
+
+    return urgency_map.get(str(urgency or "medium").strip().lower(), 2)
+
+
+def is_help_type_supported(request_help_type, volunteer_help_types):
+    """
+    Check whether the volunteer supports the requested help type.
+    """
+    request_value = str(request_help_type or "other").strip().lower()
+    volunteer_values = [
+        str(item).strip().lower() for item in volunteer_help_types or []
+    ]
+
+    return 1 if request_value in volunteer_values else 0
+
+
+def build_match_reason(
+    d_km,
+    urgency_numeric,
+    rating_score,
+    is_available,
+    request_help_type,
+    volunteer_age,
+    requester_age,
+    experience_months,
+    request_hour,
+):
+    """
+    Build a short human-readable explanation for the admin.
+    The explanation is based on business rules and helps make the AI score understandable.
+    """
+    reason = []
+
+    if d_km < 1:
+        reason.append("קרוב מאוד")
+    elif d_km < 5:
+        reason.append("קרוב")
+
+    if urgency_numeric == 3:
+        reason.append("דחיפות גבוהה")
+    elif urgency_numeric == 2:
+        reason.append("דחיפות בינונית")
+
+    if rating_score >= 0.8:
+        reason.append("מתנדב עם דירוג גבוה")
+
+    if is_available:
+        reason.append("זמין לעזרה")
+
+    if request_hour >= 22 or request_hour <= 5:
+        if volunteer_age <= 35:
+            reason.append("מתנדב צעיר מתאים לבקשת לילה")
+
+    if urgency_numeric == 3 and experience_months >= 24:
+        reason.append("ניסיון גבוה מתאים לבקשה דחופה")
+
+    if rating_score >= 0.85 and d_km < 5:
+        reason.append("סיכוי גבוה להגעה מהירה")
+
+    help_type_value = str(request_help_type or "").strip().lower()
+
+    if help_type_value in ["transport", "הסעה"]:
+        reason.append("התאמה טובה לבקשות הסעה")
+
+    if help_type_value in ["emotional", "תמיכה רגשית"]:
+        if rating_score >= 0.8:
+            reason.append("מתאים לתמיכה רגשית")
+
+    if requester_age >= 70 and volunteer_age >= 30:
+        reason.append("ניסיון מתאים לסיוע לקשישים")
+
+    return ", ".join(reason) if reason else "התאמה כללית טובה"
+
+
+def build_model_features(
+    data,
+    vol_data,
+    d_km,
+    urgency_numeric,
+    request_hour,
+    request_day_of_week,
+    is_weekend,
+    help_type_match,
+    distance_score,
+    response_speed_score,
+):
+    """
+    Create the feature dictionary used as input for the trained matching model.
+    Missing values receive safe defaults so the API can handle partial demo data.
+    """
+    return {
+        "requester_age": data.get("requesterAge", 30),
+        "volunteer_age": vol_data.get("age", 30),
+        "urgency_numeric": urgency_numeric,
+        "distance_km": d_km,
+        "estimated_travel_time_minutes": d_km * 3,
+        "request_hour": request_hour,
+        "request_day_of_week": request_day_of_week,
+        "is_weekend": is_weekend,
+        "is_night_request": 1 if request_hour >= 22 or request_hour <= 5 else 0,
+        "is_elderly_requester": 1 if data.get("requesterAge", 30) >= 70 else 0,
+        "same_city": 0,
+        "gender_match": 0,
+        "help_type_match": help_type_match,
+        "volunteer_experience_months": vol_data.get("experienceMonths", 24),
+        "volunteer_completed_requests": vol_data.get("completedRequests", 20),
+        "volunteer_cancel_rate": vol_data.get("cancelRate", 0.1),
+        "volunteer_avg_response_time": vol_data.get("avgResponseTime", 30),
+        "volunteer_historical_rating_score": vol_data.get(
+            "avgRating", vol_data.get("rating", 4)
+        )
+        / 5,
+        "distance_score": distance_score,
+        "response_speed_score": response_speed_score,
+    }
+
+
+def predict_match_score(feature_dict):
+    """
+    Run the trained ML model on a single feature dictionary.
+    If prediction fails, the API returns a neutral score instead of crashing the demo.
+    """
+    model_input = pd.DataFrame([feature_dict])
+    model_input = model_input.reindex(columns=model_columns, fill_value=0)
+
+    try:
+        return float(model.predict(model_input)[0])
+    except Exception as e:
+        logger.warning("Model prediction failed, using neutral score. Error: %s", e)
+        return 0.5
+
+
+def apply_score_adjustments(ai_score, d_km, urgency, help_type, request_id):
+    """
+    Apply deterministic post-processing rules to the model score.
+
+    These adjustments are not random. They help the prototype reflect practical
+    matching considerations such as distance, urgency and help type.
+    """
+    urgency_value = str(urgency or "").strip().lower()
+    help_type_value = str(help_type or "").strip().lower()
+
+    if d_km <= 1:
+        ai_score += 0.10
+    elif d_km <= 5:
+        ai_score += 0.04
+    elif d_km >= 15:
+        ai_score -= 0.12
+
+    if urgency_value in ["גבוה", "גבוהה", "high", "fast"]:
+        ai_score += 0.06
+    elif urgency_value in ["נמוך", "נמוכה", "low"]:
+        ai_score -= 0.05
+
+    if help_type_value in ["תרופה", "תרופות", "קניות", "food", "medicine", "shopping"]:
+        ai_score += 0.03
+
+    variation = (sum(ord(ch) for ch in request_id) % 21) / 100 - 0.10
+    ai_score += variation
+
+    return max(0.05, min(ai_score, 0.98))
 
 
 def ts_to_iso(value: Any):
@@ -395,9 +604,21 @@ def update_request_status(payload: UpdateRequestStatus):
 
 @app.get("/matches/{volunteerId}")
 def get_matches(volunteerId: str):
-    db = init_firestore()
+    """
+    Return ranked help requests for a specific volunteer.
+
+    The endpoint loads the volunteer data, validates the last known location,
+    calculates distance and matching features for each open request, runs the
+    trained model and returns the requests sorted by AI score.
+    """
+    try:
+        db = init_firestore()
+    except Exception as e:
+        logger.error("Failed to initialize Firestore: %s", e)
+        raise HTTPException(status_code=500, detail="Failed to initialize database")
 
     vol_doc = db.collection("volunteers").document(volunteerId).get()
+
     if not vol_doc.exists:
         return {"ok": False, "error": "Volunteer not found"}
 
@@ -407,14 +628,17 @@ def get_matches(volunteerId: str):
     if not last_loc:
         return {"ok": False, "error": "Volunteer has no lastLocation yet"}
 
-    vlat = last_loc.get("lat")
-    vlng = last_loc.get("lng")
+    try:
+        vlat, vlng = validate_coordinates(
+            last_loc.get("lat"),
+            last_loc.get("lng"),
+            "Volunteer location",
+        )
+    except ValueError as e:
+        return {"ok": False, "error": str(e)}
 
-    if vlat is None or vlng is None:
-        return {"ok": False, "error": "Volunteer location missing lat/lng"}
-
-    docs = db.collection("help_requests").stream()
     items = []
+    docs = db.collection("help_requests").stream()
 
     for doc in docs:
         data = doc.to_dict() or {}
@@ -422,184 +646,73 @@ def get_matches(volunteerId: str):
         if data.get("status") not in ["pending", "approved"]:
             continue
 
-        if "lat" not in data or "lng" not in data:
+        try:
+            req_lat, req_lng = validate_coordinates(
+                data.get("lat"),
+                data.get("lng"),
+                f"Help request {doc.id}",
+            )
+        except ValueError:
             continue
 
-        # ================================
-        # Distance
-        # ================================
-        d_km = haversine_km(vlat, vlng, data["lat"], data["lng"])
+        d_km = haversine_km(vlat, vlng, req_lat, req_lng)
 
-        # ================================
-        # Basic fields
-        # ================================
-        urgency_map = {
-            "low": 1,
-            "medium": 2,
-            "high": 3,
-            "fast": 3,
-            "גבוה": 3,
-            "בינוני": 2,
-            "נמוך": 1,
-        }
-
-        urgency_numeric = urgency_map.get(data.get("urgency", "medium"), 2)
-
+        urgency_numeric = get_urgency_numeric(data.get("urgency"))
         request_hour = datetime.utcnow().hour
         request_day_of_week = datetime.utcnow().weekday()
-
         is_weekend = 1 if request_day_of_week in [4, 5] else 0
-
-        # ================================
-        # Simple features (placeholder)
-        # ================================
-        is_elderly_requester = 0
-        same_city = 0
-        gender_match = 0
-
-        # ================================
-        # Volunteer stats
-        # ================================
-        volunteer_total_previous_matches = vol_data.get("completedRequests", 0)
-        volunteer_avg_rating = vol_data.get("rating", 4)
-
-        # ================================
-        # Engineered scores
-        # ================================
-        distance_score = max(0, 1 - (d_km / 25))
-        rating_score = volunteer_avg_rating / 5
-
-        # ================================
-        # 🔥 SMART REASON (חדש)
-        # ================================
-        reason = []
-
-        if d_km < 1:
-            reason.append("קרוב מאוד")
-        elif d_km < 5:
-            reason.append("קרוב")
-
-        if urgency_numeric == 3:
-            reason.append("דחיפות גבוהה")
-        elif urgency_numeric == 2:
-            reason.append("דחיפות בינונית")
-
-        if rating_score >= 0.8:
-            reason.append("מתנדב עם דירוג גבוה")
-
-        if vol_data.get("availabilityStatus", True):
-            reason.append("זמין לעזרה")
 
         request_help_type = data.get("helpType", "other")
         volunteer_help_types = vol_data.get("supportedHelpTypes", [])
-        # =========================================
-        # SMART AI PATTERNS
-        # =========================================
+        help_type_match = is_help_type_supported(
+            request_help_type, volunteer_help_types
+        )
 
-        request_hour = datetime.now().hour
-
-        volunteer_age = vol_data.get("age", 30)
-        experience_months = vol_data.get("experienceMonths", 12)
-
-        # בקשות לילה
-        if request_hour >= 22 or request_hour <= 5:
-            if volunteer_age <= 35:
-                reason.append("מתנדב צעיר מתאים לבקשת לילה")
-
-        # מתנדבים מנוסים לבקשות מורכבות
-        if urgency_numeric == 3 and experience_months >= 24:
-            reason.append("ניסיון גבוה מתאים לבקשה דחופה")
-
-        # תגובה מהירה
-        if rating_score >= 0.85 and d_km < 5:
-            reason.append("סיכוי גבוה להגעה מהירה")
-
-        # בקשות הסעה
-        if request_help_type == "transport":
-            reason.append("התאמה טובה לבקשות הסעה")
-
-        # תמיכה רגשית
-        if request_help_type == "emotional":
-            if rating_score >= 0.8:
-                reason.append("מתאים לתמיכה רגשית")
-
-        # מבוגרים
-        requester_age = data.get("requesterAge", 30)
-
-        if requester_age >= 70 and volunteer_age >= 30:
-            reason.append("ניסיון מתאים לסיוע לקשישים")
-
-        help_type_match = 1 if request_help_type in volunteer_help_types else 0
+        volunteer_avg_rating = vol_data.get("avgRating", vol_data.get("rating", 4))
+        rating_score = volunteer_avg_rating / 5
 
         volunteer_avg_response_time = vol_data.get("avgResponseTime", 30)
         response_speed_score = max(0, 1 - (volunteer_avg_response_time / 90))
-        # ================================
-        # AI MODEL INPUT
-        # ================================
-        feature_dict = {
-            "requester_age": data.get("requesterAge", 30),
-            "volunteer_age": vol_data.get("age", 30),
-            "urgency_numeric": urgency_numeric,
-            "distance_km": d_km,
-            "estimated_travel_time_minutes": d_km * 3,
-            "request_hour": request_hour,
-            "request_day_of_week": request_day_of_week,
-            "is_weekend": is_weekend,
-            "is_night_request": 1 if request_hour >= 22 or request_hour <= 5 else 0,
-            "is_elderly_requester": is_elderly_requester,
-            "same_city": same_city,
-            "gender_match": gender_match,
-            "help_type_match": help_type_match,
-            "volunteer_experience_months": vol_data.get("experienceMonths", 24),
-            "volunteer_completed_requests": vol_data.get("completedRequests", 20),
-            "volunteer_cancel_rate": vol_data.get("cancelRate", 0.1),
-            "volunteer_avg_response_time": vol_data.get("avgResponseTime", 30),
-            "volunteer_historical_rating_score": vol_data.get("avgRating", 4) / 5,
-            "distance_score": distance_score,
-            "response_speed_score": response_speed_score,
-        }
+        distance_score = max(0, 1 - (d_km / 25))
 
-        model_input = pd.DataFrame([feature_dict])
-        model_input = model_input.reindex(columns=model_columns, fill_value=0)
+        volunteer_age = vol_data.get("age", 30)
+        requester_age = data.get("requesterAge", 30)
+        experience_months = vol_data.get("experienceMonths", 12)
 
-        try:
-            ai_score = model.predict(model_input)[0]
-            print("MODEL SCORE:", ai_score)
-        except Exception as e:
-            print("MODEL ERROR:", e)
-            ai_score = 0.5
+        reason = build_match_reason(
+            d_km=d_km,
+            urgency_numeric=urgency_numeric,
+            rating_score=rating_score,
+            is_available=vol_data.get("availabilityStatus", True),
+            request_help_type=request_help_type,
+            volunteer_age=volunteer_age,
+            requester_age=requester_age,
+            experience_months=experience_months,
+            request_hour=request_hour,
+        )
 
-        # Add stable variation to make AI scores more realistic in demo
-        urgency_value = str(data.get("urgency", "")).lower()
-        help_type_value = str(data.get("helpType", "")).lower()
+        feature_dict = build_model_features(
+            data=data,
+            vol_data=vol_data,
+            d_km=d_km,
+            urgency_numeric=urgency_numeric,
+            request_hour=request_hour,
+            request_day_of_week=request_day_of_week,
+            is_weekend=is_weekend,
+            help_type_match=help_type_match,
+            distance_score=distance_score,
+            response_speed_score=response_speed_score,
+        )
 
-        if d_km <= 1:
-            ai_score += 0.10
-        elif d_km <= 5:
-            ai_score += 0.04
-        elif d_km >= 15:
-            ai_score -= 0.12
+        ai_score = predict_match_score(feature_dict)
 
-        if urgency_value in ["גבוהה", "high", "fast"]:
-            ai_score += 0.06
-        elif urgency_value in ["נמוכה", "low"]:
-            ai_score -= 0.05
-
-        if help_type_value in [
-            "תרופה",
-            "תרופות",
-            "קניות",
-            "food",
-            "medicine",
-            "shopping",
-        ]:
-            ai_score += 0.03
-
-        # deterministic variation by request id
-        variation = (sum(ord(ch) for ch in doc.id) % 21) / 100 - 0.10
-        ai_score += variation
-
-        ai_score = max(0.05, min(ai_score, 0.98))
+        ai_score = apply_score_adjustments(
+            ai_score=ai_score,
+            d_km=d_km,
+            urgency=data.get("urgency"),
+            help_type=data.get("helpType"),
+            request_id=doc.id,
+        )
 
         items.append(
             {
@@ -608,13 +721,10 @@ def get_matches(volunteerId: str):
                 "distanceKm": round(d_km, 2),
                 "aiScore": round(ai_score, 3),
                 "modelScore": round(ai_score, 3),
-                "reason": ", ".join(reason) if reason else "התאמה כללית טובה",
+                "reason": reason,
             }
         )
 
-    # ================================
-    # Sort
-    # ================================
     items.sort(key=lambda x: x.get("aiScore", 0), reverse=True)
 
     return {
