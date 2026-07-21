@@ -1,0 +1,4 @@
+complexity_level,MAE,cases,avg_complexity_score,avg_true_score,avg_predicted_score
+Low complexity,0.1374,53,0.6308,0.6213,0.6035
+Medium complexity,0.1735,53,0.9918,0.61,0.6598
+High complexity,0.151,53,1.3273,0.5504,0.5798

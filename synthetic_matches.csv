@@ -1,0 +1,301 @@
+requester_age,requester_gender,requester_city,requester_past_requests_count,requester_completed_requests_count,requester_cancelled_requests_count,requester_avg_satisfaction_given,requester_avg_urgency_level,volunteer_age,volunteer_gender,volunteer_city,volunteer_availability_status,volunteer_current_load,volunteer_completed_requests_count,volunteer_cancelled_requests_count,volunteer_success_rate,volunteer_avg_rating,volunteer_avg_response_time_minutes,volunteer_experience_months,volunteer_supported_help_types_count,help_type,urgency_level,distance_km,estimated_travel_time_minutes,request_hour,request_day_of_week,is_weekend,help_type_match,gender_match,previous_same_type_success_rate,target_success_match
+29,male,Lehavim,10,2,8,3.9,1.89,46,male,Omer,0,0,36,9,0.8,3.84,44,45,2,medicine,low,19.31,46,10,5,1,0,1,0.95,0
+78,male,Beer Sheva,29,7,22,3.47,1.04,50,male,Netivot,1,2,72,4,0.95,2.79,44,0,1,transport,high,11.28,51,11,6,1,1,1,0.22,1
+37,male,Beer Sheva,4,2,2,2.54,1.27,74,male,Lehavim,1,3,73,18,0.8,3.46,21,25,2,shopping,medium,19.02,73,3,0,0,0,1,0.14,1
+85,male,Netivot,26,22,4,4.77,1.75,69,female,Netivot,0,4,18,15,0.55,3.94,48,34,4,medicine,medium,19.33,74,19,3,0,1,0,0.12,1
+66,male,Omer,15,14,1,4.56,1.42,74,female,Omer,0,5,67,11,0.86,3.08,6,4,1,medicine,low,17.32,61,11,4,0,1,0,0.67,1
+53,male,Dimona,22,18,4,4.46,2.55,22,female,Lehavim,1,3,65,8,0.89,4.1,32,51,5,food,high,0.24,0,23,1,0,0,0,0.04,0
+65,male,Beer Sheva,10,3,7,4.18,1.35,58,female,Dimona,1,3,56,10,0.85,2.89,41,12,5,transport,low,24.58,102,12,5,1,0,0,0.69,1
+68,male,Dimona,14,6,8,2.84,1.61,31,male,Beer Sheva,0,0,70,13,0.84,2.52,40,60,2,shopping,high,18.77,74,8,1,0,0,1,0.3,1
+87,female,Beer Sheva,20,17,3,4.38,1.98,32,male,Beer Sheva,1,5,64,19,0.77,4.78,3,20,3,emotional_support,medium,5.82,15,9,3,0,1,0,0.88,1
+81,male,Beer Sheva,22,15,7,3.08,2.62,62,male,Dimona,0,3,57,0,1.0,4.63,41,58,1,transport,low,8.3,32,4,3,0,1,1,1.0,1
+73,male,Beer Sheva,10,2,8,3.9,1.18,62,female,Lehavim,1,0,20,8,0.71,2.83,33,30,2,medicine,medium,24.75,90,4,2,0,1,0,0.11,0
+54,male,Lehavim,24,24,0,4.97,2.07,70,male,Omer,0,0,41,11,0.79,4.59,12,4,1,emotional_support,high,18.22,59,0,0,0,0,1,0.82,1
+61,female,Dimona,17,3,14,3.63,1.76,19,female,Lehavim,1,0,17,8,0.68,3.51,26,16,1,food,high,6.08,28,2,1,0,0,1,0.61,1
+84,female,Omer,9,5,4,2.78,1.76,46,female,Beer Sheva,1,3,43,15,0.74,3.46,41,0,4,food,medium,2.18,10,4,2,0,0,1,0.87,1
+72,male,Dimona,11,10,1,4.12,2.54,42,female,Lehavim,1,4,51,1,0.98,4.57,27,43,5,shopping,high,6.35,21,18,6,1,0,0,0.2,0
+18,male,Omer,24,15,9,3.82,2.72,23,male,Omer,1,3,13,20,0.39,4.47,3,28,2,shopping,medium,7.25,27,10,0,0,1,1,0.11,1
+30,male,Omer,17,10,7,4.95,1.62,32,female,Dimona,1,4,60,7,0.9,2.55,35,25,1,medicine,high,21.34,50,12,1,0,0,0,0.99,0
+87,female,Lehavim,15,3,12,4.51,1.16,28,male,Lehavim,0,5,60,18,0.77,3.44,11,44,2,medicine,medium,15.43,35,19,1,0,0,0,0.26,0
+52,male,Beer Sheva,30,18,12,3.3,2.99,68,male,Dimona,1,5,35,7,0.83,4.19,4,6,5,emotional_support,low,10.54,38,3,6,1,0,1,0.76,1
+71,female,Netivot,5,4,1,3.17,1.25,29,female,Lehavim,0,1,27,9,0.75,4.71,10,51,5,transport,low,7.1,26,12,4,0,1,1,0.81,0
+19,male,Omer,30,24,6,4.64,2.3,43,female,Omer,0,1,37,17,0.69,3.49,9,22,4,medicine,medium,4.06,13,7,5,1,1,0,0.22,1
+58,female,Omer,29,7,22,3.76,1.34,51,female,Omer,0,1,57,14,0.8,3.75,41,10,5,transport,medium,3.49,9,15,5,1,0,1,0.84,1
+83,female,Beer Sheva,17,2,15,2.52,2.62,72,male,Dimona,1,2,36,0,1.0,2.59,12,56,2,emotional_support,medium,4.22,12,18,4,0,1,0,0.81,1
+25,male,Beer Sheva,24,24,0,4.96,1.95,20,male,Dimona,1,0,65,7,0.9,4.96,2,26,1,food,low,21.01,91,13,4,0,1,1,0.36,0
+44,female,Lehavim,29,19,10,3.45,2.38,47,female,Omer,0,4,6,19,0.24,4.88,4,39,1,food,medium,7.47,17,14,6,1,0,1,0.19,0
+28,female,Beer Sheva,25,2,23,2.65,1.75,62,female,Omer,0,2,69,5,0.93,4.35,9,59,1,shopping,medium,12.94,39,19,3,0,1,1,0.0,0
+84,male,Omer,12,3,9,3.53,2.14,59,male,Omer,1,1,71,7,0.91,2.8,48,39,3,shopping,high,1.68,6,13,6,1,1,1,0.65,1
+67,female,Netivot,18,13,5,4.65,2.04,68,female,Dimona,1,0,49,20,0.71,3.12,13,34,5,emotional_support,medium,0.96,2,18,4,0,1,1,0.27,1
+44,female,Lehavim,25,0,25,3.26,2.04,68,male,Beer Sheva,1,3,16,4,0.8,3.3,36,22,3,transport,high,5.28,13,0,2,0,0,0,0.42,0
+39,female,Netivot,18,10,8,3.43,2.32,64,male,Omer,1,0,46,18,0.72,3.38,57,4,4,transport,high,8.73,38,22,6,1,1,0,0.56,1
+44,male,Dimona,22,5,17,4.58,2.04,43,female,Lehavim,0,0,8,19,0.3,3.5,16,20,5,food,medium,13.02,40,17,2,0,0,0,0.7,0
+40,female,Lehavim,26,16,10,3.54,2.93,49,female,Beer Sheva,1,2,28,14,0.67,3.74,3,32,2,food,low,8.62,25,3,4,0,0,1,0.24,0
+53,male,Beer Sheva,20,2,18,2.71,2.08,45,female,Omer,1,5,43,15,0.74,2.86,30,45,3,transport,low,22.47,72,3,5,1,1,0,0.24,1
+62,male,Beer Sheva,6,1,5,3.26,2.67,24,male,Beer Sheva,0,2,8,10,0.44,2.64,49,37,5,medicine,high,21.74,79,17,6,1,1,1,0.16,0
+53,male,Netivot,15,2,13,4.4,2.22,65,male,Lehavim,0,5,80,2,0.98,2.67,49,15,3,emotional_support,medium,2.5,7,12,4,0,0,1,0.05,1
+72,male,Lehavim,17,12,5,3.9,1.9,43,female,Beer Sheva,0,4,1,2,0.33,2.6,12,47,4,emotional_support,low,15.96,50,18,0,0,0,0,0.13,0
+83,female,Beer Sheva,22,4,18,3.77,1.36,33,male,Beer Sheva,1,1,13,15,0.46,4.78,30,2,3,transport,low,4.98,10,8,0,0,1,0,0.88,1
+20,male,Beer Sheva,21,9,12,3.92,1.19,28,female,Netivot,1,5,19,7,0.73,3.67,12,18,2,medicine,low,8.65,39,14,5,1,0,0,0.62,0
+77,female,Beer Sheva,0,0,0,3.69,1.68,52,female,Omer,1,0,35,14,0.71,4.9,37,48,3,medicine,medium,20.86,73,11,2,0,0,1,0.73,0
+52,male,Beer Sheva,29,0,29,2.6,2.4,18,female,Dimona,0,4,53,16,0.77,4.33,48,46,2,transport,high,21.3,51,16,4,0,1,0,0.45,0
+86,female,Dimona,12,12,0,3.45,1.63,41,female,Dimona,0,4,48,9,0.84,4.0,23,11,4,shopping,high,0.4,1,11,5,1,0,1,0.46,1
+19,female,Beer Sheva,26,6,20,4.09,2.24,25,female,Lehavim,0,4,31,5,0.86,2.8,37,22,2,food,high,12.23,28,21,4,0,0,1,0.19,0
+73,male,Netivot,30,26,4,3.38,1.98,32,female,Netivot,0,4,18,8,0.69,3.4,60,52,3,shopping,high,17.47,59,6,5,1,0,0,0.84,1
+18,male,Dimona,5,5,0,4.45,2.13,40,male,Omer,0,0,36,20,0.64,2.91,5,20,2,shopping,high,1.24,2,19,1,0,1,1,0.59,0
+74,male,Omer,26,15,11,3.16,1.16,21,female,Beer Sheva,0,0,15,9,0.62,3.31,7,59,1,food,medium,24.51,116,20,4,0,0,0,0.88,1
+21,male,Omer,13,8,5,3.86,1.32,53,male,Omer,1,1,41,10,0.8,2.96,54,45,4,emotional_support,low,13.92,35,22,1,0,0,1,0.15,0
+42,male,Netivot,15,0,15,3.62,2.11,34,female,Dimona,1,4,24,20,0.55,2.75,51,9,5,food,low,10.62,49,18,1,0,0,0,0.38,1
+74,male,Netivot,7,1,6,3.85,2.64,65,female,Lehavim,1,4,37,16,0.7,4.98,4,46,4,shopping,low,1.82,8,14,6,1,1,0,0.33,1
+57,male,Lehavim,24,10,14,2.74,1.86,65,male,Dimona,1,2,2,11,0.15,4.86,52,17,3,emotional_support,medium,6.23,14,19,4,0,0,1,0.24,1
+36,female,Lehavim,14,9,5,3.52,1.44,69,male,Beer Sheva,0,3,80,18,0.82,4.0,25,1,3,emotional_support,high,11.21,45,23,3,0,1,0,0.3,0
+18,male,Netivot,17,11,6,3.93,2.51,68,male,Lehavim,0,2,2,1,0.67,4.49,58,18,4,shopping,medium,19.09,92,15,0,0,1,1,0.33,0
+67,male,Lehavim,27,11,16,3.8,2.57,64,female,Omer,0,5,19,20,0.49,3.71,10,0,3,shopping,high,9.04,33,0,0,0,1,0,0.95,0
+18,male,Beer Sheva,1,0,1,3.15,1.56,34,female,Omer,0,2,31,9,0.78,3.86,38,36,3,emotional_support,medium,3.52,13,11,6,1,1,0,0.81,1
+81,female,Beer Sheva,1,1,0,3.77,2.82,49,male,Beer Sheva,0,3,17,17,0.5,4.84,31,6,4,emotional_support,medium,6.05,16,15,2,0,0,0,0.22,0
+55,male,Dimona,1,1,0,4.92,1.28,34,male,Omer,1,1,29,12,0.71,2.9,26,52,5,shopping,medium,22.91,112,23,3,0,1,1,0.45,1
+22,female,Dimona,18,2,16,3.81,2.42,46,male,Lehavim,0,3,31,19,0.62,2.99,12,59,3,shopping,low,14.29,34,1,3,0,1,0,0.66,0
+40,female,Lehavim,21,19,2,3.22,2.74,67,male,Netivot,1,5,47,4,0.92,3.38,59,24,1,medicine,high,19.61,97,21,2,0,1,0,0.58,0
+89,male,Netivot,20,2,18,4.16,2.56,38,male,Beer Sheva,1,2,57,18,0.76,3.15,3,19,3,shopping,low,9.96,22,19,4,0,1,1,0.19,1
+71,female,Dimona,28,9,19,2.53,1.65,48,male,Omer,0,2,54,18,0.75,4.76,32,49,2,medicine,high,18.88,89,1,6,1,0,0,0.69,1
+36,male,Netivot,14,14,0,3.05,1.86,31,female,Omer,1,5,2,0,1.0,3.78,58,48,3,medicine,medium,23.84,85,0,4,0,0,0,0.18,1
+81,male,Beer Sheva,28,25,3,2.6,1.98,53,female,Omer,1,1,29,15,0.66,3.13,15,41,4,medicine,low,19.55,75,21,5,1,1,0,0.05,0
+75,female,Omer,2,2,0,3.15,1.06,31,female,Lehavim,1,1,1,15,0.06,4.45,54,23,1,medicine,low,22.33,86,8,6,1,0,1,0.81,0
+54,male,Dimona,16,12,4,3.53,1.04,66,male,Dimona,1,2,32,2,0.94,4.32,10,43,1,transport,medium,13.43,42,10,3,0,1,1,0.34,1
+25,female,Beer Sheva,19,18,1,4.06,1.28,64,female,Omer,0,5,33,11,0.75,4.79,7,19,3,emotional_support,low,16.03,41,16,4,0,1,1,0.1,0
+76,female,Lehavim,7,2,5,4.57,2.73,65,female,Beer Sheva,0,0,19,16,0.54,4.44,43,31,1,medicine,high,0.82,3,2,5,1,1,1,0.02,1
+20,male,Netivot,20,6,14,3.26,1.76,38,male,Lehavim,1,4,33,4,0.89,4.99,46,12,1,transport,high,10.59,36,0,2,0,0,1,0.64,0
+52,female,Dimona,10,10,0,4.08,1.35,54,male,Dimona,1,2,63,4,0.94,4.44,56,24,2,food,low,18.45,61,11,5,1,0,0,0.55,1
+41,female,Lehavim,17,12,5,4.94,2.53,29,female,Omer,1,5,74,0,1.0,3.68,36,17,2,medicine,low,12.94,52,14,3,0,0,1,0.37,1
+49,male,Dimona,18,18,0,4.32,1.37,58,male,Dimona,0,4,23,19,0.55,4.4,5,25,4,food,medium,19.24,70,9,3,0,0,1,0.73,0
+75,female,Omer,27,15,12,4.76,1.08,66,female,Netivot,1,2,11,2,0.85,3.44,32,14,2,emotional_support,low,8.92,40,5,5,1,1,1,0.38,0
+38,male,Dimona,27,12,15,2.89,2.21,68,female,Lehavim,1,4,35,6,0.85,3.2,54,58,3,shopping,medium,1.02,4,23,2,0,0,0,0.06,1
+28,male,Dimona,21,9,12,2.91,1.13,31,female,Omer,0,2,24,7,0.77,4.66,34,33,2,emotional_support,high,21.87,54,13,0,0,1,0,0.52,1
+46,male,Dimona,10,10,0,2.93,2.66,33,male,Lehavim,0,0,46,18,0.72,3.87,11,43,4,medicine,medium,12.52,43,4,1,0,1,1,0.5,1
+35,female,Netivot,19,13,6,2.81,2.65,70,male,Netivot,0,2,24,5,0.83,2.69,55,27,2,emotional_support,medium,8.95,43,5,5,1,0,0,0.87,0
+26,female,Netivot,22,7,15,4.63,2.62,52,female,Omer,0,0,24,7,0.77,2.56,58,21,5,food,low,16.05,37,9,0,0,0,1,0.67,0
+71,female,Omer,20,16,4,4.15,1.08,53,female,Omer,1,0,76,13,0.85,3.8,55,13,5,shopping,medium,15.34,60,0,6,1,1,1,0.47,1
+64,male,Netivot,0,0,0,2.56,1.4,64,male,Omer,1,5,63,16,0.8,4.68,7,47,5,transport,high,3.95,17,16,6,1,1,1,0.04,1
+69,female,Netivot,21,3,18,4.72,2.37,40,female,Lehavim,1,2,9,4,0.69,3.18,2,17,1,medicine,high,23.44,108,15,5,1,1,1,0.39,0
+67,male,Netivot,5,4,1,4.75,1.43,68,female,Omer,1,2,64,19,0.77,2.82,24,50,2,emotional_support,low,15.77,43,15,0,0,1,0,0.99,1
+49,female,Omer,27,27,0,3.7,2.7,34,male,Beer Sheva,1,0,5,13,0.28,3.9,30,26,5,shopping,high,1.4,5,19,6,1,1,0,0.99,1
+76,female,Dimona,24,24,0,2.67,1.52,70,male,Omer,1,4,9,5,0.64,3.32,10,47,5,transport,medium,15.79,72,17,2,0,1,0,0.65,1
+30,female,Dimona,27,7,20,4.28,2.35,69,female,Netivot,1,2,10,3,0.77,2.65,19,27,2,transport,medium,20.67,91,8,5,1,1,1,0.54,1
+41,male,Lehavim,27,24,3,3.51,1.12,30,male,Lehavim,1,0,21,10,0.68,4.4,46,11,2,emotional_support,low,2.95,8,13,0,0,0,1,0.08,1
+31,male,Omer,7,3,4,3.58,1.29,42,female,Lehavim,1,1,61,18,0.77,4.36,39,13,4,medicine,low,13.66,61,3,3,0,0,0,0.05,0
+26,male,Dimona,17,3,14,3.28,2.68,66,male,Omer,0,3,33,3,0.92,3.95,20,14,3,transport,high,23.65,110,15,5,1,0,1,0.56,1
+18,female,Omer,25,15,10,4.09,1.57,43,female,Lehavim,0,2,36,14,0.72,3.0,23,58,4,shopping,high,15.04,68,11,6,1,0,1,0.11,0
+81,female,Dimona,14,9,5,3.11,1.08,51,female,Lehavim,1,1,23,15,0.61,4.0,41,32,3,food,low,16.37,41,16,1,0,1,1,0.71,1
+23,female,Omer,23,22,1,3.84,1.67,18,male,Beer Sheva,0,3,34,19,0.64,2.6,8,48,4,emotional_support,high,23.65,55,15,3,0,1,0,0.77,1
+49,female,Omer,23,9,14,3.43,1.54,58,female,Dimona,0,2,26,11,0.7,4.13,59,56,2,transport,high,18.76,60,16,5,1,0,1,0.57,1
+40,female,Lehavim,30,14,16,4.67,1.76,68,male,Beer Sheva,1,4,63,19,0.77,4.6,51,32,5,shopping,low,1.03,4,1,4,0,1,0,0.98,0
+44,male,Netivot,2,1,1,2.6,2.81,23,female,Dimona,0,3,16,13,0.55,2.71,23,0,5,transport,high,3.25,11,12,6,1,0,0,0.07,1
+60,female,Dimona,28,19,9,4.73,2.4,59,male,Omer,0,4,34,6,0.85,4.03,55,51,1,transport,high,20.24,42,10,1,0,1,0,0.36,0
+73,male,Lehavim,28,18,10,3.84,2.11,56,female,Beer Sheva,0,5,29,4,0.88,4.7,51,13,5,transport,high,10.57,22,22,0,0,1,0,0.45,1
+21,female,Omer,5,0,5,4.61,2.37,53,female,Omer,0,1,10,19,0.34,4.36,57,22,5,shopping,high,20.01,55,21,2,0,1,1,0.77,1
+20,female,Dimona,1,0,1,4.5,2.96,21,male,Lehavim,0,4,28,12,0.7,4.97,52,54,5,shopping,low,13.72,43,19,4,0,1,0,0.46,1
+25,male,Dimona,11,6,5,2.75,2.19,26,male,Lehavim,0,0,4,4,0.5,4.9,10,31,1,transport,high,11.87,49,11,4,0,1,1,0.04,1
+22,female,Lehavim,4,1,3,3.28,2.7,49,male,Netivot,1,4,25,5,0.83,4.41,12,3,2,emotional_support,high,2.48,5,17,2,0,0,0,0.45,0
+66,female,Omer,15,7,8,3.47,1.71,32,male,Lehavim,1,1,27,4,0.87,4.92,3,0,2,food,high,7.73,24,1,1,0,0,0,0.45,0
+49,female,Lehavim,9,8,1,3.23,1.36,22,male,Dimona,1,2,75,17,0.82,2.52,29,47,3,food,low,23.04,88,17,1,0,1,0,0.54,1
+40,female,Netivot,7,1,6,4.71,1.78,27,female,Dimona,0,5,25,1,0.96,3.7,55,1,2,medicine,high,15.81,37,22,6,1,1,1,0.35,1
+20,female,Beer Sheva,27,0,27,4.29,1.82,64,male,Beer Sheva,1,1,26,7,0.79,2.98,16,47,2,shopping,high,10.31,38,14,3,0,1,0,0.34,1
+36,female,Lehavim,25,4,21,4.68,1.96,69,female,Omer,1,0,47,13,0.78,4.09,14,14,3,food,low,17.41,72,4,0,0,1,1,0.51,0
+51,female,Netivot,14,14,0,3.37,1.11,49,male,Beer Sheva,1,2,57,2,0.97,3.39,6,55,3,food,high,1.14,2,14,6,1,0,0,0.19,1
+23,male,Netivot,16,16,0,3.15,1.01,27,male,Dimona,1,2,57,10,0.85,4.95,33,4,4,medicine,low,4.07,10,15,1,0,0,1,0.71,0
+49,male,Omer,22,14,8,3.98,2.72,26,female,Dimona,1,0,8,19,0.3,3.65,31,14,5,food,low,1.28,6,12,6,1,1,0,0.88,1
+68,male,Omer,17,11,6,4.26,1.39,31,female,Beer Sheva,1,5,62,8,0.89,2.64,60,21,1,shopping,medium,4.01,15,7,0,0,0,0,0.58,0
+71,male,Lehavim,14,7,7,3.88,2.62,54,male,Dimona,0,3,45,4,0.92,3.21,60,49,1,emotional_support,low,0.9,3,13,4,0,1,1,0.07,0
+29,female,Beer Sheva,8,3,5,4.84,2.97,62,female,Lehavim,0,5,26,17,0.6,3.58,33,8,1,medicine,low,15.3,41,6,0,0,0,1,0.75,0
+58,female,Beer Sheva,21,15,6,3.96,1.95,20,male,Lehavim,0,4,14,6,0.7,3.8,22,13,4,emotional_support,low,1.5,3,6,0,0,1,0,0.85,0
+75,female,Netivot,27,13,14,3.86,2.42,43,male,Netivot,0,5,19,3,0.86,2.98,2,18,1,transport,medium,13.83,55,12,6,1,1,0,0.4,0
+90,female,Beer Sheva,11,1,10,2.96,2.96,71,male,Omer,0,0,61,8,0.88,2.98,14,12,5,medicine,medium,9.43,22,23,6,1,1,0,0.8,0
+74,female,Dimona,6,4,2,3.25,2.99,74,female,Beer Sheva,0,0,8,6,0.57,3.23,3,3,4,emotional_support,high,9.16,22,1,3,0,1,1,0.27,1
+59,female,Lehavim,3,2,1,2.63,2.97,54,male,Dimona,0,3,26,3,0.9,4.34,14,0,4,shopping,low,17.36,48,16,5,1,0,0,0.71,0
+88,female,Netivot,11,4,7,2.67,2.01,24,male,Beer Sheva,1,2,18,9,0.67,4.94,13,29,5,shopping,medium,3.33,16,6,5,1,1,0,0.08,0
+46,female,Netivot,20,6,14,4.27,2.98,33,male,Omer,0,0,0,14,0.0,2.63,3,15,1,emotional_support,medium,9.51,24,0,4,0,1,0,0.89,1
+75,male,Beer Sheva,9,3,6,3.23,1.77,22,male,Lehavim,0,4,19,20,0.49,4.28,32,34,1,medicine,medium,13.48,46,7,3,0,1,1,0.88,0
+83,female,Lehavim,1,0,1,4.9,2.07,36,male,Omer,0,5,51,2,0.96,2.65,40,9,2,food,low,13.87,65,3,5,1,0,0,0.06,0
+77,female,Lehavim,8,1,7,2.92,2.01,54,male,Omer,1,2,79,16,0.83,2.85,29,51,5,medicine,low,22.13,58,10,4,0,0,0,0.79,0
+20,male,Lehavim,23,4,19,3.25,1.88,25,male,Omer,1,3,77,13,0.86,4.93,34,57,3,food,low,12.81,42,15,2,0,0,1,0.07,0
+27,female,Omer,3,0,3,4.04,2.04,53,female,Beer Sheva,1,5,58,18,0.76,4.54,35,49,2,food,high,12.76,51,4,0,0,0,1,0.19,0
+25,female,Lehavim,27,10,17,4.78,2.94,43,female,Dimona,0,5,34,10,0.77,4.82,43,4,5,emotional_support,high,3.41,14,11,0,0,0,1,0.11,0
+26,female,Omer,11,2,9,3.0,1.7,64,female,Dimona,0,5,54,7,0.89,2.5,43,35,3,food,medium,9.53,38,12,6,1,1,1,0.39,0
+83,male,Beer Sheva,21,4,17,4.02,2.0,64,female,Lehavim,1,4,21,19,0.53,4.83,44,37,4,shopping,high,15.62,35,12,5,1,1,0,0.45,0
+67,female,Omer,22,11,11,3.8,1.89,66,female,Omer,0,5,7,20,0.26,3.46,24,45,5,emotional_support,high,14.73,49,5,0,0,0,1,0.2,0
+32,female,Lehavim,6,3,3,2.57,1.18,22,male,Beer Sheva,1,0,47,2,0.96,3.89,37,21,1,food,low,14.33,33,17,4,0,1,0,0.06,0
+34,male,Netivot,23,3,20,4.01,2.84,72,male,Lehavim,1,0,64,5,0.93,3.92,42,41,5,transport,high,0.98,3,9,3,0,1,1,0.69,1
+36,female,Dimona,11,5,6,4.76,2.42,42,male,Dimona,0,1,43,9,0.83,3.07,13,59,2,shopping,medium,24.99,123,22,6,1,1,0,0.32,0
+89,female,Netivot,6,3,3,4.21,2.26,32,female,Beer Sheva,1,4,34,6,0.85,2.74,46,1,2,food,medium,14.36,42,8,2,0,0,1,0.62,1
+70,male,Omer,0,0,0,4.35,2.35,27,female,Beer Sheva,0,1,4,11,0.27,3.69,3,39,2,food,low,12.28,43,9,6,1,0,0,0.63,1
+30,male,Dimona,18,1,17,3.92,2.77,25,male,Dimona,0,0,30,17,0.64,3.49,53,59,3,emotional_support,medium,5.95,22,15,4,0,0,1,0.7,1
+53,male,Beer Sheva,21,21,0,4.43,2.18,55,male,Lehavim,0,0,40,2,0.95,3.6,38,18,1,transport,low,7.63,18,23,3,0,0,1,0.89,0
+29,female,Dimona,11,3,8,4.53,2.03,25,female,Netivot,0,4,1,3,0.25,4.48,34,28,3,transport,medium,19.08,45,20,5,1,1,1,0.13,0
+36,female,Beer Sheva,1,1,0,3.91,2.64,24,male,Beer Sheva,0,4,63,7,0.9,4.25,24,60,4,shopping,low,1.76,4,6,2,0,1,0,0.5,0
+72,female,Lehavim,23,14,9,2.95,2.15,66,male,Dimona,1,1,38,12,0.76,4.8,11,30,3,shopping,high,11.9,54,12,1,0,1,0,0.8,1
+77,female,Omer,10,9,1,4.39,2.71,23,male,Beer Sheva,0,3,41,3,0.93,3.97,26,29,3,emotional_support,medium,7.37,33,11,4,0,1,0,0.17,0
+57,male,Lehavim,21,19,2,4.7,1.4,63,male,Lehavim,0,4,52,18,0.74,3.47,19,15,4,food,medium,18.94,89,4,6,1,1,1,0.64,1
+51,male,Beer Sheva,20,19,1,3.68,2.44,52,female,Lehavim,1,1,80,4,0.95,3.79,43,41,5,emotional_support,high,24.91,100,18,2,0,1,0,0.8,1
+86,male,Netivot,12,3,9,4.09,2.51,18,female,Lehavim,0,2,26,10,0.72,4.19,3,18,4,transport,medium,10.99,31,11,6,1,0,0,0.78,0
+75,male,Beer Sheva,23,20,3,3.92,1.52,68,male,Dimona,0,5,4,5,0.44,4.0,5,38,3,transport,medium,9.1,29,8,0,0,1,1,0.64,0
+29,male,Omer,21,20,1,4.07,2.3,48,male,Dimona,0,3,78,17,0.82,4.69,34,10,1,medicine,high,13.31,61,8,0,0,1,1,0.2,1
+58,male,Beer Sheva,0,0,0,4.18,1.87,67,female,Beer Sheva,1,2,29,3,0.91,3.48,8,48,3,shopping,low,5.29,21,17,0,0,1,0,0.98,0
+59,male,Dimona,14,4,10,2.83,1.32,47,female,Omer,1,5,9,0,1.0,3.45,18,43,1,food,low,7.14,35,17,2,0,1,0,0.61,1
+33,male,Dimona,12,12,0,4.94,2.81,29,female,Dimona,0,2,6,11,0.35,4.84,41,41,5,food,high,9.11,33,7,0,0,0,0,0.86,0
+38,female,Lehavim,26,0,26,4.88,1.49,51,female,Dimona,0,1,47,11,0.81,4.58,16,3,5,transport,medium,7.47,36,22,2,0,0,1,0.09,1
+34,female,Lehavim,23,21,2,2.5,2.97,46,female,Omer,1,0,26,9,0.74,4.54,26,39,3,emotional_support,low,0.12,0,11,0,0,1,1,0.59,1
+67,female,Lehavim,30,19,11,3.67,1.36,30,female,Netivot,1,1,27,6,0.82,4.3,16,23,4,shopping,low,23.72,84,19,1,0,1,1,0.37,1
+39,male,Beer Sheva,0,0,0,2.81,1.64,54,male,Netivot,0,4,11,0,1.0,4.5,28,17,3,medicine,low,19.15,46,4,6,1,0,1,0.07,0
+41,male,Omer,26,15,11,4.36,2.71,74,male,Beer Sheva,0,4,43,9,0.83,4.99,26,29,1,shopping,high,8.75,38,20,4,0,0,1,0.18,1
+30,male,Netivot,9,0,9,3.15,2.35,51,female,Dimona,1,5,11,12,0.48,3.15,37,41,4,shopping,medium,3.96,14,14,0,0,0,0,0.5,0
+39,male,Lehavim,27,21,6,4.74,1.94,51,female,Dimona,1,2,14,3,0.82,3.47,38,26,1,food,low,2.55,11,17,2,0,0,0,0.48,1
+69,male,Netivot,16,10,6,4.07,2.66,63,male,Netivot,1,2,2,7,0.22,4.42,38,35,2,food,medium,14.1,31,5,4,0,0,1,0.25,0
+40,female,Omer,7,3,4,2.63,2.59,32,male,Dimona,0,5,18,9,0.67,3.16,20,52,1,transport,high,7.59,19,5,6,1,0,0,0.08,0
+29,female,Dimona,29,21,8,4.16,2.29,28,male,Dimona,1,5,37,16,0.7,4.19,28,27,2,medicine,medium,10.65,27,16,6,1,0,0,0.53,1
+58,female,Beer Sheva,28,26,2,4.66,1.05,54,female,Beer Sheva,0,2,18,20,0.47,4.38,53,58,1,emotional_support,low,20.03,97,1,2,0,0,1,0.69,0
+55,male,Beer Sheva,5,3,2,4.18,1.98,35,male,Beer Sheva,0,3,8,12,0.4,2.91,4,46,4,transport,low,17.29,79,5,1,0,0,1,0.05,0
+26,female,Beer Sheva,28,13,15,4.05,1.14,42,female,Lehavim,1,4,53,15,0.78,3.36,6,18,1,food,low,2.92,6,18,1,0,0,1,0.99,1
+54,female,Dimona,9,3,6,3.88,2.27,24,male,Lehavim,1,3,58,12,0.83,2.68,21,38,4,shopping,low,6.63,25,12,1,0,1,0,0.01,1
+45,female,Beer Sheva,2,0,2,3.63,1.51,58,male,Lehavim,1,2,35,7,0.83,3.55,60,7,5,transport,high,7.78,34,19,4,0,0,0,0.9,1
+29,male,Omer,9,0,9,2.93,1.12,24,female,Dimona,1,2,10,20,0.33,3.96,9,35,1,medicine,high,22.93,89,2,1,0,0,0,0.82,0
+31,male,Netivot,3,2,1,3.62,1.41,31,male,Omer,1,0,7,13,0.35,4.24,43,14,2,medicine,high,10.24,44,17,0,0,1,1,0.18,1
+63,male,Omer,2,2,0,4.85,2.86,69,female,Netivot,1,1,1,16,0.06,4.71,7,27,3,transport,medium,9.52,45,6,1,0,0,0,0.0,1
+63,female,Netivot,12,4,8,3.76,1.26,36,female,Dimona,1,2,37,2,0.95,3.41,15,8,3,food,medium,18.52,49,3,5,1,0,1,0.51,0
+53,female,Omer,15,1,14,3.66,2.41,48,female,Netivot,1,4,22,13,0.63,3.01,45,7,1,shopping,low,23.8,92,22,3,0,1,1,0.96,0
+43,male,Beer Sheva,20,8,12,4.83,2.38,38,female,Beer Sheva,0,1,64,16,0.8,4.84,32,57,5,emotional_support,high,12.81,28,12,2,0,0,0,0.96,0
+74,female,Omer,9,2,7,3.97,2.8,71,female,Dimona,0,4,28,0,1.0,4.16,55,29,5,food,medium,24.24,118,14,5,1,0,1,0.21,0
+34,female,Omer,30,8,22,3.67,2.72,40,male,Netivot,0,5,0,3,0.0,3.1,44,41,3,shopping,low,14.14,61,13,4,0,0,0,0.1,0
+50,female,Omer,28,1,27,2.94,2.15,51,female,Beer Sheva,1,3,3,6,0.33,4.82,19,29,3,shopping,high,23.62,93,9,4,0,0,1,0.63,0
+26,female,Netivot,17,9,8,4.47,2.73,21,female,Lehavim,1,0,23,11,0.68,4.02,22,23,4,transport,high,11.95,43,10,5,1,1,1,0.39,1
+41,female,Netivot,5,3,2,3.09,1.71,21,male,Beer Sheva,1,3,59,4,0.94,2.78,34,24,4,shopping,medium,22.77,71,19,5,1,1,0,0.66,1
+81,female,Omer,20,9,11,4.28,2.68,60,male,Beer Sheva,1,5,18,4,0.82,4.99,10,5,3,shopping,high,18.95,38,2,0,0,1,0,0.58,1
+26,male,Netivot,16,12,4,3.38,1.25,69,male,Dimona,0,1,38,0,1.0,3.86,40,30,4,medicine,medium,19.2,56,0,4,0,1,1,0.68,1
+77,female,Dimona,27,16,11,4.88,1.26,43,female,Lehavim,0,0,36,7,0.84,4.61,44,30,3,transport,high,1.99,7,16,3,0,0,1,0.34,1
+55,male,Dimona,21,13,8,2.86,1.38,41,female,Dimona,1,4,0,4,0.0,4.74,24,15,4,food,high,6.87,31,17,1,0,1,0,0.83,1
+18,female,Lehavim,29,28,1,4.33,1.47,71,male,Beer Sheva,1,4,48,6,0.89,3.64,16,55,5,food,medium,21.2,47,0,1,0,1,0,0.26,1
+54,male,Netivot,3,3,0,2.71,2.74,39,female,Dimona,1,2,56,18,0.76,5.0,7,31,4,food,low,16.86,38,18,4,0,1,0,0.18,1
+51,male,Lehavim,18,17,1,4.11,1.36,59,male,Lehavim,0,0,15,11,0.58,2.57,43,33,5,medicine,low,21.94,77,22,6,1,1,1,0.64,0
+78,female,Omer,19,10,9,3.29,1.52,19,male,Dimona,0,1,2,13,0.13,2.83,40,17,4,shopping,low,10.0,30,8,1,0,0,0,0.06,1
+75,male,Beer Sheva,7,3,4,3.54,1.33,23,female,Lehavim,1,3,51,5,0.91,3.32,6,51,4,medicine,high,21.91,107,0,0,0,1,0,0.6,1
+47,male,Beer Sheva,5,5,0,4.37,2.42,49,male,Omer,1,2,7,1,0.88,2.7,42,53,1,food,medium,21.73,102,6,5,1,1,1,0.6,0
+34,male,Omer,20,19,1,4.81,2.43,61,female,Dimona,0,4,57,13,0.81,2.62,20,6,3,medicine,medium,21.99,66,19,3,0,0,0,0.35,0
+43,male,Dimona,29,22,7,3.27,1.26,28,male,Dimona,1,4,61,4,0.94,3.23,27,57,5,transport,low,24.55,52,11,0,0,1,1,0.58,0
+21,female,Dimona,2,2,0,3.44,2.94,70,male,Dimona,1,0,68,1,0.99,3.74,50,48,3,transport,medium,15.78,69,15,3,0,0,0,0.69,0
+57,male,Omer,28,26,2,3.52,1.35,23,female,Netivot,0,1,40,15,0.73,3.25,43,2,1,shopping,low,24.98,106,23,1,0,0,0,0.52,0
+30,female,Beer Sheva,12,4,8,3.15,1.31,60,male,Dimona,1,2,18,12,0.6,2.75,43,29,4,medicine,medium,22.46,106,0,6,1,0,0,0.45,1
+31,female,Dimona,2,2,0,2.67,2.76,34,female,Netivot,1,0,47,6,0.89,4.36,18,1,2,transport,medium,19.12,52,4,0,0,0,1,0.69,1
+44,female,Beer Sheva,14,7,7,4.24,1.7,21,male,Lehavim,1,5,5,12,0.29,2.81,41,59,5,transport,low,23.84,109,4,0,0,0,0,0.39,0
+52,male,Omer,25,1,24,3.1,2.38,48,female,Netivot,1,1,19,9,0.68,4.4,57,3,2,food,medium,9.75,34,7,2,0,1,0,0.01,1
+19,female,Omer,11,2,9,4.01,2.16,55,male,Dimona,1,0,30,1,0.97,4.72,30,7,4,medicine,high,1.89,6,14,3,0,0,0,0.66,1
+68,male,Netivot,16,10,6,4.84,1.17,37,female,Beer Sheva,0,5,31,17,0.65,4.79,32,20,2,transport,low,10.75,49,3,5,1,0,0,0.76,0
+83,male,Netivot,30,19,11,4.99,2.32,21,female,Netivot,1,0,64,2,0.97,3.32,45,58,2,food,medium,18.7,39,21,4,0,1,0,0.71,1
+84,female,Lehavim,14,3,11,4.27,1.68,29,male,Dimona,1,1,78,15,0.84,3.96,56,57,2,food,medium,22.8,101,18,4,0,0,0,0.5,0
+45,male,Netivot,20,3,17,3.72,1.28,66,female,Lehavim,1,0,11,20,0.35,3.39,37,48,5,food,low,21.43,68,7,4,0,1,0,0.56,1
+37,male,Netivot,16,6,10,4.55,1.98,33,female,Netivot,1,4,46,9,0.84,4.15,8,51,4,medicine,medium,2.73,6,11,2,0,1,0,0.65,1
+54,male,Omer,1,1,0,4.1,1.44,49,male,Netivot,0,5,77,12,0.87,4.85,26,54,4,emotional_support,high,12.39,25,21,6,1,0,1,0.42,0
+28,female,Beer Sheva,20,10,10,3.37,1.32,55,male,Omer,0,2,3,17,0.15,3.64,9,59,2,medicine,low,21.28,78,19,6,1,0,0,0.98,1
+67,male,Omer,3,1,2,3.81,1.28,48,male,Dimona,1,4,27,2,0.93,3.7,29,12,3,shopping,low,22.26,73,19,3,0,1,1,0.73,1
+36,male,Lehavim,29,16,13,3.17,1.32,50,female,Beer Sheva,1,0,45,8,0.85,3.05,5,20,1,medicine,high,9.09,43,22,2,0,1,0,0.06,0
+84,female,Lehavim,10,10,0,4.35,1.7,40,female,Dimona,0,4,52,11,0.83,4.21,9,33,4,medicine,high,8.52,27,18,1,0,1,1,0.49,1
+80,male,Dimona,20,17,3,4.32,2.53,25,female,Lehavim,1,5,10,7,0.59,3.36,24,29,1,emotional_support,low,12.44,36,16,1,0,1,0,0.22,0
+70,female,Beer Sheva,18,16,2,4.29,2.77,73,male,Netivot,0,0,11,7,0.61,3.69,20,39,5,transport,low,22.19,105,0,5,1,1,0,0.86,0
+23,male,Lehavim,4,3,1,3.05,2.52,55,female,Omer,0,5,18,10,0.64,4.88,33,37,1,medicine,high,17.77,45,5,4,0,0,0,0.7,1
+59,female,Lehavim,3,3,0,4.48,2.02,30,female,Dimona,1,2,73,9,0.89,3.28,14,45,2,transport,medium,13.91,44,16,0,0,0,1,0.46,1
+78,male,Omer,23,16,7,2.56,2.17,57,male,Dimona,1,0,21,9,0.7,4.43,27,5,2,transport,high,11.26,26,17,3,0,1,1,0.42,1
+62,male,Lehavim,2,0,2,4.4,1.46,72,male,Lehavim,0,1,44,14,0.76,3.23,31,37,4,emotional_support,high,23.51,111,18,5,1,0,1,0.26,0
+79,male,Lehavim,9,0,9,3.74,2.72,40,male,Omer,0,1,45,3,0.94,3.55,45,4,2,shopping,low,6.84,18,14,6,1,0,1,0.83,0
+64,male,Dimona,10,10,0,3.15,2.77,72,female,Lehavim,0,0,65,5,0.93,4.41,19,31,4,medicine,medium,20.42,76,9,6,1,1,0,0.79,0
+61,female,Lehavim,18,18,0,3.77,2.13,19,female,Dimona,1,3,44,1,0.98,2.92,10,33,5,transport,low,12.08,40,20,2,0,0,1,0.34,0
+29,female,Omer,21,19,2,3.49,1.16,55,male,Dimona,0,2,34,2,0.94,4.96,48,28,3,food,medium,2.59,6,19,3,0,1,0,0.17,1
+22,female,Netivot,3,2,1,3.12,2.0,45,male,Omer,0,4,4,12,0.25,4.24,42,33,5,transport,low,7.59,28,19,0,0,1,0,0.38,0
+58,male,Beer Sheva,18,4,14,4.7,2.5,29,female,Omer,1,1,40,1,0.98,2.74,40,50,5,emotional_support,high,15.05,62,16,2,0,0,0,0.55,0
+28,male,Omer,30,19,11,4.37,2.68,27,male,Beer Sheva,0,4,4,10,0.29,2.8,46,51,2,emotional_support,low,20.48,88,11,4,0,1,1,0.57,0
+43,male,Beer Sheva,27,22,5,3.22,2.85,53,male,Beer Sheva,0,0,17,7,0.71,3.42,53,4,2,emotional_support,medium,20.38,90,17,5,1,0,1,0.21,0
+38,female,Netivot,18,15,3,3.54,2.17,65,male,Lehavim,1,2,20,5,0.8,2.7,57,39,1,medicine,high,10.73,51,6,6,1,1,0,0.93,1
+51,female,Beer Sheva,30,21,9,3.23,2.11,46,female,Netivot,1,4,52,7,0.88,3.15,18,1,2,shopping,high,22.23,71,3,6,1,1,1,0.13,1
+50,male,Dimona,15,6,9,4.27,1.5,59,female,Lehavim,0,4,42,20,0.68,4.09,15,3,3,shopping,high,20.8,50,5,4,0,1,0,0.11,1
+82,female,Netivot,11,5,6,4.99,2.02,61,male,Omer,1,2,19,13,0.59,3.09,43,29,1,emotional_support,low,24.56,71,5,0,0,1,0,0.74,0
+19,female,Netivot,5,5,0,3.86,2.28,44,male,Beer Sheva,0,4,60,18,0.77,4.85,22,26,5,emotional_support,medium,0.98,4,13,1,0,0,0,0.67,1
+53,male,Omer,16,11,5,3.81,1.97,72,male,Omer,1,3,40,15,0.73,4.25,57,16,1,food,low,2.13,8,16,5,1,0,1,0.94,1
+83,female,Netivot,30,26,4,3.47,2.22,44,male,Lehavim,0,1,37,2,0.95,3.15,58,39,1,medicine,low,20.48,63,1,3,0,0,0,0.88,0
+40,male,Omer,9,3,6,3.97,1.82,56,female,Omer,1,3,23,19,0.55,3.48,31,25,1,emotional_support,high,5.15,15,4,5,1,1,0,0.1,1
+24,female,Beer Sheva,6,1,5,4.46,2.61,68,male,Omer,0,5,40,13,0.75,3.05,6,56,4,emotional_support,low,1.18,4,12,4,0,0,0,0.56,0
+83,male,Lehavim,11,9,2,2.73,2.11,52,female,Omer,1,1,41,0,1.0,4.63,27,60,2,food,high,18.97,62,13,0,0,1,0,0.82,1
+41,female,Lehavim,15,0,15,4.92,2.76,60,male,Lehavim,0,2,46,15,0.75,4.67,57,35,1,transport,medium,1.69,5,7,0,0,0,0,0.45,1
+26,female,Omer,2,2,0,2.78,2.89,49,male,Dimona,0,4,28,6,0.82,4.81,32,36,2,transport,medium,3.98,8,3,6,1,0,0,0.3,0
+51,female,Lehavim,8,3,5,3.64,2.98,57,female,Netivot,1,0,73,2,0.97,3.96,59,59,4,food,low,22.13,72,6,4,0,1,1,0.4,1
+76,female,Beer Sheva,2,0,2,2.57,1.2,44,female,Lehavim,0,1,37,15,0.71,4.5,20,22,3,shopping,low,23.55,99,12,1,0,0,1,0.85,0
+61,male,Netivot,28,1,27,4.46,2.46,32,female,Omer,1,0,27,5,0.84,4.55,15,10,4,shopping,low,4.32,15,12,0,0,0,0,0.3,1
+25,male,Netivot,27,14,13,3.74,2.32,31,female,Beer Sheva,0,4,17,7,0.71,4.28,14,58,1,transport,low,1.82,7,20,3,0,0,0,0.25,1
+59,female,Omer,23,7,16,3.48,2.94,71,female,Lehavim,0,5,50,15,0.77,4.68,56,19,2,emotional_support,high,12.09,40,2,5,1,0,1,0.16,0
+32,male,Lehavim,2,1,1,4.16,2.37,53,female,Dimona,0,0,18,12,0.6,2.5,56,55,2,transport,medium,20.68,100,19,1,0,1,0,0.23,0
+24,male,Dimona,2,2,0,4.99,2.97,69,female,Lehavim,0,3,34,0,1.0,3.02,4,50,3,emotional_support,low,9.33,41,7,3,0,0,0,0.01,1
+63,female,Lehavim,9,0,9,4.22,1.64,65,male,Netivot,0,2,65,19,0.77,3.4,29,60,5,medicine,medium,12.2,39,18,4,0,0,0,0.15,0
+31,male,Omer,18,18,0,2.57,1.54,21,female,Lehavim,1,4,19,4,0.83,2.66,29,59,4,transport,high,17.45,80,22,5,1,0,0,0.72,1
+33,male,Omer,12,1,11,3.27,2.2,64,male,Dimona,0,0,1,18,0.05,4.37,40,39,4,medicine,high,18.56,79,9,4,0,1,1,0.64,0
+72,female,Beer Sheva,4,2,2,4.55,2.13,40,male,Dimona,1,5,67,20,0.77,4.72,50,11,2,medicine,high,0.85,2,4,6,1,0,0,0.89,0
+42,male,Netivot,25,0,25,3.83,1.09,42,male,Lehavim,0,3,52,19,0.73,4.64,45,28,3,medicine,low,21.63,90,21,5,1,1,1,0.41,0
+75,female,Omer,28,18,10,3.58,1.23,68,female,Beer Sheva,0,5,30,11,0.73,3.47,50,58,1,emotional_support,medium,4.68,17,7,4,0,1,1,0.78,0
+50,female,Omer,10,9,1,3.16,1.55,24,female,Lehavim,1,4,64,15,0.81,3.69,29,30,4,shopping,low,14.69,39,14,4,0,1,1,0.19,1
+51,female,Dimona,27,15,12,4.89,1.69,40,female,Dimona,0,1,64,6,0.91,3.46,8,8,1,transport,medium,9.63,27,11,1,0,1,1,0.72,1
+58,female,Omer,24,7,17,2.7,1.54,32,male,Omer,1,3,26,15,0.63,3.88,46,52,2,medicine,medium,3.58,12,17,6,1,1,0,0.67,1
+27,female,Lehavim,19,16,3,3.56,2.68,51,male,Omer,0,4,68,14,0.83,4.68,46,22,2,food,medium,19.88,60,23,3,0,1,0,0.77,0
+21,male,Dimona,13,12,1,4.84,2.26,44,male,Beer Sheva,0,2,10,0,1.0,4.18,20,9,2,transport,high,10.7,38,15,5,1,1,1,0.28,1
+61,male,Omer,11,2,9,2.75,2.7,39,male,Dimona,1,3,52,5,0.91,3.19,58,11,5,food,low,22.58,75,19,0,0,0,1,0.7,1
+40,female,Omer,4,0,4,3.38,2.33,25,female,Dimona,0,3,50,7,0.88,4.04,2,2,4,food,high,11.17,43,5,6,1,0,1,0.01,1
+49,male,Netivot,8,2,6,3.77,1.53,63,female,Dimona,0,1,7,3,0.7,4.53,53,59,5,food,high,12.08,33,23,6,1,1,0,0.51,0
+61,female,Omer,19,7,12,3.48,2.58,67,male,Beer Sheva,0,5,56,18,0.76,4.85,52,45,5,emotional_support,low,2.4,10,2,1,0,1,0,0.86,0
+80,female,Omer,17,6,11,2.64,1.92,58,female,Netivot,1,5,63,8,0.89,3.42,44,43,1,medicine,medium,8.04,24,17,2,0,0,1,0.32,0
+27,female,Netivot,19,8,11,3.1,2.14,27,female,Beer Sheva,1,5,71,6,0.92,3.83,24,46,4,medicine,low,17.97,36,5,4,0,0,1,0.71,0
+57,male,Netivot,4,2,2,3.28,2.53,24,male,Beer Sheva,0,4,61,5,0.92,4.76,7,30,4,shopping,high,8.0,31,10,3,0,0,1,0.29,1
+87,female,Lehavim,12,9,3,3.67,1.6,56,male,Netivot,0,2,5,18,0.22,4.23,57,50,3,medicine,medium,0.76,3,9,4,0,0,0,0.0,1
+55,male,Beer Sheva,20,3,17,4.4,1.33,67,male,Lehavim,0,1,8,12,0.4,4.36,3,28,4,food,high,10.85,45,7,2,0,0,1,0.05,1
+48,male,Beer Sheva,18,15,3,3.88,1.29,59,male,Lehavim,0,2,39,13,0.75,4.36,52,6,5,shopping,medium,21.12,44,1,0,0,0,1,0.88,0
+43,female,Omer,27,18,9,3.91,2.69,19,female,Dimona,1,1,0,2,0.0,4.21,53,41,5,shopping,medium,9.55,19,8,2,0,0,1,0.05,0
+89,female,Omer,23,0,23,3.93,2.0,71,male,Netivot,1,2,33,1,0.97,4.13,47,1,4,shopping,low,3.55,8,16,6,1,0,0,0.78,0
+60,male,Omer,23,23,0,3.4,2.32,69,female,Netivot,1,4,17,3,0.85,3.73,13,30,5,shopping,high,3.22,8,10,6,1,1,0,0.16,0
+56,male,Omer,6,1,5,4.16,2.85,27,female,Beer Sheva,0,3,55,5,0.92,4.25,35,47,1,shopping,high,18.98,88,22,4,0,0,0,0.74,0
+34,male,Lehavim,1,0,1,3.42,2.76,51,female,Netivot,0,5,35,16,0.69,3.76,9,50,5,shopping,high,21.12,74,1,4,0,0,0,0.99,1
+38,male,Beer Sheva,3,2,1,3.4,2.55,58,male,Lehavim,0,1,75,14,0.84,2.71,50,5,4,medicine,high,15.25,74,4,0,0,0,1,0.13,0
+82,female,Netivot,2,1,1,2.62,2.49,66,male,Beer Sheva,0,3,11,0,1.0,2.92,20,26,5,medicine,low,19.06,67,10,6,1,1,0,0.13,1
+78,male,Beer Sheva,7,6,1,4.51,2.82,54,female,Netivot,0,1,42,4,0.91,2.95,31,2,5,shopping,high,4.3,16,1,3,0,1,0,0.89,0
+26,female,Netivot,9,9,0,4.36,1.41,39,male,Netivot,0,2,78,6,0.93,2.74,22,25,5,food,medium,17.5,39,21,6,1,0,0,0.28,0
+29,female,Netivot,17,13,4,2.65,1.96,54,female,Netivot,1,3,9,13,0.41,2.74,17,27,3,medicine,high,2.71,10,18,0,0,0,1,0.4,1
+50,male,Netivot,23,14,9,3.85,2.83,38,female,Lehavim,1,1,43,0,1.0,4.06,15,54,2,medicine,medium,5.03,11,16,1,0,0,0,0.64,1
+51,female,Beer Sheva,26,20,6,3.69,2.14,42,female,Omer,0,4,38,1,0.97,4.79,55,1,4,transport,medium,11.69,45,2,4,0,0,1,0.69,1
+42,female,Netivot,20,5,15,2.53,2.11,46,male,Lehavim,1,1,14,17,0.45,2.88,42,24,2,medicine,high,20.76,88,15,0,0,1,0,0.38,1
+34,female,Beer Sheva,9,1,8,4.16,1.18,72,female,Netivot,0,0,9,6,0.6,4.99,34,58,4,emotional_support,low,23.16,84,18,0,0,1,1,0.33,1
+23,female,Beer Sheva,19,13,6,4.47,2.32,70,male,Beer Sheva,0,1,37,19,0.66,4.23,29,44,5,medicine,medium,13.63,47,1,6,1,0,0,0.29,0
+38,male,Lehavim,28,4,24,3.16,1.65,72,male,Omer,1,0,5,6,0.45,3.95,39,7,4,food,low,7.57,26,4,3,0,0,1,0.97,0
+51,female,Netivot,20,4,16,2.58,1.7,55,female,Omer,0,2,45,12,0.79,3.3,12,4,5,transport,high,21.9,88,2,1,0,1,1,0.3,1
+53,male,Beer Sheva,29,2,27,4.27,2.21,62,male,Lehavim,0,4,18,15,0.55,3.7,5,25,5,food,high,13.26,36,12,0,0,0,1,0.52,0
+42,male,Omer,8,7,1,3.87,2.97,30,female,Lehavim,0,0,6,0,1.0,3.19,54,45,1,medicine,high,15.58,36,20,1,0,1,0,0.01,1
+63,male,Omer,15,8,7,2.63,2.89,19,female,Netivot,1,5,23,5,0.82,4.2,19,26,1,food,low,7.34,18,9,1,0,1,0,0.44,1
+75,female,Lehavim,7,6,1,3.75,2.65,64,female,Lehavim,1,1,39,19,0.67,4.19,15,47,5,medicine,high,18.29,52,9,6,1,1,1,0.47,0
+68,male,Omer,19,17,2,4.7,2.52,40,female,Dimona,0,4,59,7,0.89,2.63,53,17,2,transport,high,7.12,20,5,6,1,0,0,0.37,0
+66,female,Beer Sheva,22,15,7,3.86,2.12,48,male,Beer Sheva,0,2,14,13,0.52,3.75,40,53,4,medicine,high,16.03,70,6,5,1,1,0,0.51,0
+26,female,Netivot,26,26,0,2.79,1.13,69,female,Omer,0,4,53,3,0.95,4.62,54,24,2,shopping,low,13.37,47,1,3,0,1,1,0.8,1
+40,female,Beer Sheva,14,2,12,2.69,2.43,32,female,Beer Sheva,1,4,21,0,1.0,3.91,32,19,5,shopping,medium,18.54,42,16,2,0,0,1,0.29,0
+24,male,Omer,22,4,18,4.83,2.24,49,female,Lehavim,1,0,76,11,0.87,4.12,57,41,4,food,low,19.32,62,20,3,0,0,0,0.85,1
+46,female,Netivot,4,3,1,3.18,2.07,25,female,Omer,1,4,2,19,0.1,4.81,36,6,5,emotional_support,high,24.85,98,10,3,0,0,1,0.16,0
+24,male,Omer,11,10,1,4.83,1.29,63,male,Dimona,0,5,68,3,0.96,3.03,34,1,1,transport,low,9.29,28,8,6,1,0,1,0.06,0
+30,female,Beer Sheva,6,6,0,3.42,1.53,72,male,Omer,1,2,18,5,0.78,3.55,14,7,4,transport,high,20.31,78,14,6,1,0,0,0.05,1
+24,male,Netivot,25,14,11,2.84,1.82,44,female,Dimona,1,5,18,7,0.72,2.54,20,14,3,shopping,medium,11.19,41,12,6,1,0,0,0.71,1
+58,male,Beer Sheva,13,1,12,4.72,1.28,19,male,Omer,1,3,70,16,0.81,3.81,44,23,2,emotional_support,medium,8.68,19,20,5,1,0,1,0.94,1
+76,male,Omer,4,4,0,2.9,2.44,19,female,Omer,1,5,28,11,0.72,4.05,17,26,4,medicine,low,12.63,38,14,5,1,0,0,0.81,1
+85,male,Dimona,10,5,5,2.99,1.73,40,male,Lehavim,1,1,66,3,0.96,3.9,33,29,4,shopping,low,2.17,6,8,4,0,0,1,0.22,1
+69,female,Dimona,6,4,2,3.69,2.94,35,female,Beer Sheva,1,4,6,10,0.38,2.99,48,29,1,food,high,24.1,53,18,2,0,1,1,1.0,1
+58,female,Dimona,13,11,2,4.28,2.66,24,female,Dimona,0,3,16,2,0.89,4.47,10,25,5,medicine,high,5.49,20,7,4,0,1,1,1.0,1
+37,female,Dimona,6,1,5,4.7,1.79,41,male,Netivot,0,1,66,12,0.85,3.54,29,24,5,medicine,high,11.97,54,11,6,1,0,0,0.33,1
+31,female,Omer,25,3,22,4.31,2.71,40,male,Beer Sheva,1,2,65,5,0.93,2.99,32,2,4,emotional_support,high,11.79,27,2,4,0,0,0,0.57,1
+42,male,Omer,8,1,7,4.43,1.13,46,male,Dimona,1,5,16,8,0.67,3.1,33,15,3,food,high,23.24,75,3,3,0,1,1,0.59,1
+31,female,Beer Sheva,12,7,5,4.68,1.52,51,male,Beer Sheva,0,0,0,8,0.0,3.43,10,4,5,transport,high,8.67,41,11,0,0,0,0,0.2,1
+84,male,Beer Sheva,21,10,11,2.7,1.63,66,female,Omer,0,1,32,11,0.74,4.14,53,37,2,food,high,22.5,108,2,4,0,0,0,0.73,1
+44,female,Omer,8,1,7,3.49,1.68,30,female,Omer,0,4,58,9,0.87,3.09,59,11,4,medicine,low,7.42,23,21,5,1,0,1,1.0,0
+72,female,Dimona,18,1,17,3.01,2.8,18,male,Lehavim,1,3,54,3,0.95,2.75,42,0,1,shopping,medium,20.68,89,23,2,0,0,0,0.61,1
+41,female,Lehavim,4,0,4,2.53,2.67,35,female,Netivot,0,5,17,7,0.71,3.11,18,49,3,food,high,2.42,6,17,0,0,1,1,0.78,1
+37,female,Omer,16,9,7,2.93,2.58,46,female,Omer,1,5,71,3,0.96,4.27,6,0,1,food,high,19.3,59,6,1,0,0,1,0.9,1
+44,male,Omer,24,4,20,4.37,2.8,18,male,Omer,0,5,15,0,1.0,2.96,19,22,1,transport,medium,8.12,20,20,4,0,0,1,0.89,0
+55,female,Dimona,30,12,18,2.91,2.66,49,male,Omer,1,4,66,20,0.77,4.43,56,3,1,food,high,0.84,3,16,3,0,1,0,0.67,1
+70,female,Beer Sheva,21,12,9,2.58,1.63,73,male,Netivot,1,0,38,14,0.73,3.33,27,27,1,medicine,high,6.89,30,2,6,1,1,0,0.98,1
+65,male,Netivot,12,1,11,4.2,1.88,43,male,Dimona,0,5,72,20,0.78,2.71,4,22,2,emotional_support,high,4.01,19,8,5,1,1,1,0.2,0

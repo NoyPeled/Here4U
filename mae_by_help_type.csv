@@ -1,0 +1,6 @@
+help_type_group,MAE,cases,avg_true_score,avg_predicted_score
+Food,0.1199,39,0.5761,0.6208
+Emotional Support,0.1237,31,0.6528,0.6564
+Medicine,0.1585,30,0.6905,0.6841
+Shopping,0.1663,35,0.5864,0.5927
+Transport,0.2116,26,0.4732,0.5303

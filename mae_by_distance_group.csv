@@ -1,0 +1,4 @@
+distance_group,MAE,cases,avg_distance_km
+Short distance,0.1442,54,5.46
+Medium distance,0.1339,53,15.24
+Long distance,0.1797,54,29.1

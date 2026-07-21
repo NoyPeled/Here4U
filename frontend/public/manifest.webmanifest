@@ -1,0 +1,20 @@
+{
+  "name": "Here4U",
+  "short_name": "Here4U",
+  "description": "התאמה חכמה בין מתנדבים למבקשי עזרה",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#111827",
+  "dir": "rtl",
+  "lang": "he",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

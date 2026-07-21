@@ -1,0 +1,6 @@
+case_id,requester_id,volunteer_id,request_type,urgency,hour,distance_km,response_time_minutes,volunteer_experience_level,volunteer_rating,completed_successfully,notes
+real_001,requester_real_001,volunteer_real_001,medicine,high,22,2.5,7,high,4.8,1,anonymous real case from SACHI
+real_002,requester_real_002,volunteer_real_002,food,medium,18,4.0,15,medium,4.3,1,anonymous real case from SACHI
+real_003,requester_real_001,volunteer_real_001,food,high,12,0.4,30,medium,4.2,1,real case from SACHI
+real_004,requester_real_002,volunteer_real_002,emotional_support,high,20,1.0,5,high,4.9,1,real case from SACHI
+real_005,requester_real_003,volunteer_real_003,furniture,high,9,0.8,180,medium,3.8,1,real case from SACHI
