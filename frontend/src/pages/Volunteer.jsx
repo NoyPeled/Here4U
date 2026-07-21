@@ -93,8 +93,6 @@ export default function Volunteer() {
       createdAt: new Date().toISOString(),
     };
 
-    console.log("NEW VOLUNTEER:", payload);
-
     setVolunteerSubmitted(true);
     loadMatches();
 

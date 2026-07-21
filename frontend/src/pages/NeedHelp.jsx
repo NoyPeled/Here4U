@@ -59,11 +59,9 @@ export default function NeedHelp() {
       accuracy: coords.accuracy,
     };
 
-    console.log("NEW HELP REQUEST:", payload);
-
     try {
       const result = await createHelpRequest(payload);
-      console.log("SAVED:", result);
+
       alert("✅ בקשת העזרה נשלחה בהצלחה!");
 
       // ניקוי הטופס אחרי שמירה
