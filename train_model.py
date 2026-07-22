@@ -1,172 +1,162 @@
-import pandas as pd
+from pathlib import Path
+
 import joblib
+import pandas as pd
 
 from sklearn.model_selection import train_test_split
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.tree import DecisionTreeRegressor
-from sklearn.metrics import (
-    mean_absolute_error,
-    mean_squared_error,
-    r2_score,
-)
-from sklearn.tree import export_text
+from sklearn.tree import DecisionTreeRegressor, export_text
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
-# ==========================================
-# Load dataset
-# ==========================================
+BASE_DIR = Path(__file__).resolve().parent
+DATA_FILE = BASE_DIR / "historical_matches_features.csv"
+MODEL_OUTPUT = BASE_DIR / "backend" / "backend_fastapi" / "app" / "match_model.pkl"
 
-df = pd.read_csv("historical_matches_features.csv")
+TARGET_COLUMN = "target_rating_score"
 
-print("Dataset loaded successfully")
-print("Rows:", len(df))
-print("Columns:", len(df.columns))
+ID_COLUMNS = [
+    "match_id",
+    "request_id",
+    "requester_id",
+    "volunteer_id",
+]
 
-# ==========================================
-# Drop non-numeric columns
-# ==========================================
 
-df = df.drop(
-    columns=[
-        "match_id",
-        "request_id",
-        "requester_id",
-        "volunteer_id",
-    ]
-)
+def load_dataset():
+    """
+    טוענת את קובץ הדאטה לאחר Feature Engineering.
+    """
+    df = pd.read_csv(DATA_FILE)
 
-# ==========================================
-# Define X and y
-# ==========================================
+    if TARGET_COLUMN not in df.columns:
+        raise ValueError(f"Missing target column: {TARGET_COLUMN}")
 
-X = df.drop(columns=["target_rating_score"])
-y = df["target_rating_score"]
+    return df
 
-# ==========================================
-# Train/Test split
-# ==========================================
 
-X_train, X_test, y_train, y_test = train_test_split(
-    X,
-    y,
-    test_size=0.2,
-    random_state=42,
-)
+def prepare_features(df):
+    """
+    מפרידה בין פיצ׳רים לבין עמודת המטרה ומסירה מזהים שאינם אמורים להיכנס למודל.
+    """
+    drop_columns = [col for col in ID_COLUMNS if col in df.columns]
 
-# ==========================================
-# Main model
-# ==========================================
+    X = df.drop(columns=drop_columns + [TARGET_COLUMN])
+    y = df[TARGET_COLUMN]
 
-model = RandomForestRegressor(
-    n_estimators=250,
-    max_depth=10,
-    random_state=42,
-)
+    X = pd.get_dummies(X, drop_first=True)
+    X = X.fillna(0)
 
-model.fit(X_train, y_train)
+    return X, y
 
-# ==========================================
-# Predict
-# ==========================================
 
-y_pred = model.predict(X_test)
+def train_decision_tree(X_train, y_train):
+    """
+    מאמנת Decision Tree שנבחר בגלל יכולת ההסבר שלו למנהל המערכת.
+    """
+    model = DecisionTreeRegressor(
+        max_depth=5,
+        random_state=42,
+    )
 
-# ==========================================
-# Evaluation
-# ==========================================
+    model.fit(X_train, y_train)
+    return model
 
-mae = mean_absolute_error(y_test, y_pred)
-mse = mean_squared_error(y_test, y_pred)
-rmse = mse**0.5
-r2 = r2_score(y_test, y_pred)
 
-print("\n==============================")
-print("MODEL EVALUATION RESULTS")
-print("==============================")
+def evaluate_model(model, X_test, y_test):
+    """
+    מחשבת מדדי הערכה בסיסיים עבור המודל.
+    """
+    predictions = model.predict(X_test)
 
-print(f"MAE:  {mae:.4f}")
-print(f"MSE:  {mse:.4f}")
-print(f"RMSE: {rmse:.4f}")
-print(f"R2:   {r2:.4f}")
+    mae = mean_absolute_error(y_test, predictions)
+    mse = mean_squared_error(y_test, predictions)
+    rmse = mse**0.5
+    r2 = r2_score(y_test, predictions)
 
-# ==========================================
-# Save evaluation results
-# ==========================================
+    results_df = pd.DataFrame(
+        {
+            "actual_target_rating_score": y_test.values,
+            "predicted_target_rating_score": predictions,
+        }
+    )
 
-results_df = pd.DataFrame(
-    {
-        "actual_target_rating_score": y_test.values,
-        "predicted_target_rating_score": y_pred,
-    }
-)
+    results_df["absolute_error"] = (
+        results_df["actual_target_rating_score"]
+        - results_df["predicted_target_rating_score"]
+    ).abs()
 
-results_df["absolute_error"] = (
-    results_df["actual_target_rating_score"]
-    - results_df["predicted_target_rating_score"]
-).abs()
+    results_df.to_csv(BASE_DIR / "model_evaluation_results.csv", index=False)
 
-results_df.to_csv("model_evaluation_results.csv", index=False)
+    return mae, rmse, r2
 
-print("\nSaved evaluation results to:")
-print("model_evaluation_results.csv")
 
-# ==========================================
-# Feature Importance
-# ==========================================
+def save_feature_importance(model, feature_names):
+    """
+    שומרת את חשיבות הפיצ׳רים של עץ ההחלטה לצורך ניתוח והצגה.
+    """
+    feature_importance = pd.DataFrame(
+        {
+            "feature": feature_names,
+            "importance": model.feature_importances_,
+        }
+    )
 
-feature_importance = pd.DataFrame(
-    {
-        "feature": X.columns,
-        "importance": model.feature_importances_,
-    }
-)
+    feature_importance = feature_importance.sort_values(
+        by="importance",
+        ascending=False,
+    )
 
-feature_importance = feature_importance.sort_values(
-    by="importance",
-    ascending=False,
-)
+    feature_importance.to_csv(BASE_DIR / "feature_importance.csv", index=False)
+    feature_importance.head(25).to_csv(
+        BASE_DIR / "feature_importance_top25.csv",
+        index=False,
+    )
 
-feature_importance.to_csv("feature_importance.csv", index=False)
+    return feature_importance
 
-print("\nSaved feature importance to:")
-print("feature_importance.csv")
 
-print("\n==============================")
-print("TOP FEATURE IMPORTANCE")
-print("==============================")
-print(feature_importance.head(15).to_string(index=False))
+def save_tree_rules(model, feature_names):
+    """
+    שומרת את כללי עץ ההחלטה לקובץ טקסט, כדי שאפשר יהיה להסביר את המודל.
+    """
+    tree_rules = export_text(
+        model,
+        feature_names=list(feature_names),
+    )
 
-# ==========================================
-# Decision Tree for explainability
-# ==========================================
+    with open(BASE_DIR / "decision_tree_rules.txt", "w", encoding="utf-8") as file:
+        file.write(tree_rules)
 
-tree_model = DecisionTreeRegressor(
-    max_depth=5,
-    random_state=42,
-)
 
-tree_model.fit(X_train, y_train)
+def main():
+    df = load_dataset()
+    X, y = prepare_features(df)
 
-tree_rules = export_text(
-    tree_model,
-    feature_names=list(X.columns),
-)
+    X_train, X_test, y_train, y_test = train_test_split(
+        X,
+        y,
+        test_size=0.2,
+        random_state=42,
+    )
 
-with open("decision_tree_rules.txt", "w", encoding="utf-8") as f:
-    f.write(tree_rules)
+    model = train_decision_tree(X_train, y_train)
+    mae, rmse, r2 = evaluate_model(model, X_test, y_test)
 
-print("\nSaved decision tree rules to:")
-print("decision_tree_rules.txt")
+    feature_importance = save_feature_importance(model, X.columns)
+    save_tree_rules(model, X.columns)
 
-print("\n==============================")
-print("DECISION TREE RULES")
-print("==============================")
-print(tree_rules)
+    MODEL_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(model, MODEL_OUTPUT)
 
-# ==========================================
-# Save model
-# ==========================================
+    print("Model training completed")
+    print(f"Rows: {len(df)}")
+    print(f"Features: {len(X.columns)}")
+    print(f"MAE: {mae:.4f}")
+    print(f"RMSE: {rmse:.4f}")
+    print(f"R2: {r2:.4f}")
+    print(f"Model saved to: {MODEL_OUTPUT}")
+    print("\nTop 10 features:")
+    print(feature_importance.head(10).to_string(index=False))
 
-joblib.dump(model, "match_model.pkl")
 
-print("\nModel trained and saved successfully!")
-print("Saved model to: match_model.pkl")
+if __name__ == "__main__":
+    main()

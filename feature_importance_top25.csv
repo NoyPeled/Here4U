@@ -24,15 +24,3 @@ response_speed_score,0.0
 volunteer_historical_rating_score,0.0
 volunteer_experience_months,0.0
 volunteer_cancel_rate,0.0
-is_night_request,0.0
-is_elderly_requester,0.0
-gender_match,0.0
-help_type_match,0.0
-is_medicine_request,0.0
-is_shopping_request,0.0
-is_transport_request,0.0
-is_emotional_support_request,0.0
-is_young_volunteer,0.0
-is_older_volunteer,0.0
-is_morning_request,0.0
-is_evening_request,0.0
