@@ -61,6 +61,7 @@ The system includes an AI-based matching engine that ranks volunteers according 
 
 ```text
 Here4U
+├── README.md
 ├── backend
 │   └── backend_fastapi
 │       ├── app
@@ -71,12 +72,28 @@ Here4U
 │       └── .env.example
 ├── frontend
 │   ├── src
+│   │   ├── api
+│   │   │   ├── config.js
+│   │   │   └── helpRequests.js
+│   │   ├── components
+│   │   └── pages
+│   │       ├── Admin.jsx
+│   │       ├── Login.jsx
+│   │       ├── NeedHelp.jsx
+│   │       ├── Volunteer.jsx
+│   │       └── Welcome.jsx
+│   ├── public
+│   │   ├── icon-512.png
+│   │   └── manifest.webmanifest
 │   ├── package.json
-│   └── vite.config.js
-├── DB_SCHEMA.md
-├── FLOWS.md
-├── SCREENS.md
-└── README.md
+│   ├── package-lock.json
+│   └── .env.example
+├── train_model.py
+├── visualize_results.py
+├── compare_models_for_presentation.py
+├── historical_matches_raw.csv
+├── historical_matches_features.csv
+└── model_comparison_results.csv
 ```
 
 ## Prerequisites
