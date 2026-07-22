@@ -115,11 +115,6 @@ class LocationUpdate(BaseModel):
     timestamp: Optional[str] = None
 
 
-class AssignRequest(BaseModel):
-    requestId: str
-    volunteerId: str
-
-
 class UpdateRequestStatus(BaseModel):
     requestId: str
     status: str
@@ -474,83 +469,6 @@ def location_update(payload: LocationUpdate):
     return {"ok": True, "volunteerId": payload.volunteerId, "savedAt": ts_str}
 
 
-def calculate_distance_score(distance_km: float) -> float:
-    max_distance = 10.0
-    score = 1 - (distance_km / max_distance)
-    return max(0.0, min(score, 1.0))
-
-
-def calculate_urgency_score(urgency: str) -> float:
-    urgency = urgency.lower().strip()
-
-    if urgency == "high":
-        return 1.0
-    elif urgency == "medium":
-        return 0.6
-    elif urgency == "low":
-        return 0.3
-    else:
-        return 0.5
-
-
-def calculate_availability_score(volunteer_data: dict) -> float:
-    availability = volunteer_data.get("availabilityStatus", True)
-    return 1.0 if availability else 0.0
-
-
-def calculate_match_score(
-    distance_km: float, urgency: str, volunteer_data: dict
-) -> dict:
-    distance_score = calculate_distance_score(distance_km)
-    urgency_score = calculate_urgency_score(urgency)
-    availability_score = calculate_availability_score(volunteer_data)
-
-    match_score = 0.5 * distance_score + 0.3 * urgency_score + 0.2 * availability_score
-
-    return {
-        "distanceScore": round(distance_score, 3),
-        "urgencyScore": round(urgency_score, 3),
-        "availabilityScore": round(availability_score, 3),
-        "matchScore": round(match_score, 3),
-    }
-
-
-@app.post("/assign-request")
-def assign_request(payload: AssignRequest):
-    db = init_firestore()
-
-    request_ref = db.collection("help_requests").document(payload.requestId)
-    request_doc = request_ref.get()
-
-    if not request_doc.exists:
-        return {"ok": False, "error": "Request not found"}
-
-    request_data = request_doc.to_dict() or {}
-
-    if request_data.get("status") != "pending":
-        return {"ok": False, "error": "Request is not pending"}
-
-    volunteer_ref = db.collection("volunteers").document(payload.volunteerId)
-    volunteer_doc = volunteer_ref.get()
-
-    if not volunteer_doc.exists:
-        return {"ok": False, "error": "Volunteer not found"}
-
-    request_ref.update(
-        {
-            "status": "assigned",
-            "assignedVolunteerId": payload.volunteerId,
-        }
-    )
-
-    return {
-        "ok": True,
-        "requestId": payload.requestId,
-        "assignedVolunteerId": payload.volunteerId,
-        "newStatus": "assigned",
-    }
-
-
 @app.post("/update-request-status")
 def update_request_status(payload: UpdateRequestStatus):
     db = init_firestore()
@@ -717,113 +635,6 @@ def get_matches(volunteerId: str):
         "volunteerId": volunteerId,
         "volunteerLocation": {"lat": vlat, "lng": vlng},
         "items": items,
-    }
-
-
-@app.get("/admin/dashboard")
-def admin_dashboard():
-    db = init_firestore()
-
-    requests_docs = db.collection("help_requests").stream()
-    volunteers_docs = db.collection("volunteers").stream()
-
-    total_requests = sum(1 for _ in requests_docs)
-    total_volunteers = sum(1 for _ in volunteers_docs)
-
-    return {
-        "ok": True,
-        "totalRequests": total_requests,
-        "totalVolunteers": total_volunteers,
-    }
-
-
-@app.get("/admin/help-requests")
-def admin_help_requests():
-    db = init_firestore()
-
-    docs = db.collection("help_requests").stream()
-    items = []
-
-    for doc in docs:
-        data = doc.to_dict() or {}
-        data["id"] = doc.id
-        items.append(data)
-
-    return {
-        "ok": True,
-        "items": items,
-    }
-
-
-@app.post("/admin/auto-assign/{request_id}")
-def admin_auto_assign(request_id: str):
-    db = init_firestore()
-
-    request_ref = db.collection("help_requests").document(request_id)
-    request_doc = request_ref.get()
-
-    if not request_doc.exists:
-        return {"ok": False, "error": "Request not found"}
-
-    request_data = request_doc.to_dict() or {}
-
-    current_status = request_data.get("status")
-
-    if current_status not in ["pending", "approved"]:
-        return {
-            "ok": False,
-            "error": "Only pending or approved requests can be auto-assigned",
-            "currentStatus": current_status,
-        }
-
-    volunteer_id = "demo-volunteer-1"
-
-    request_ref.update(
-        {
-            "status": "assigned",
-            "assignedVolunteerId": volunteer_id,
-            "autoAssignedByAI": True,
-            "autoAssignScore": 0.85,
-            "assignedAt": datetime.utcnow().isoformat(),
-        }
-    )
-
-    return {
-        "ok": True,
-        "requestId": request_id,
-        "assignedVolunteerId": volunteer_id,
-        "status": "assigned",
-        "autoAssignedByAI": True,
-        "autoAssignScore": 0.85,
-    }
-
-
-@app.post("/assign-request")
-def assign_request(payload: dict):
-    db = init_firestore()
-
-    request_id = payload.get("requestId")
-    volunteer_id = payload.get("volunteerId")
-
-    if not request_id or not volunteer_id:
-        return {"ok": False, "error": "Missing data"}
-
-    ref = db.collection("help_requests").document(request_id)
-
-    if not ref.get().exists:
-        return {"ok": False, "error": "Request not found"}
-
-    ref.update(
-        {
-            "assignedVolunteerId": volunteer_id,
-            "status": "assigned",
-        }
-    )
-
-    return {
-        "ok": True,
-        "requestId": request_id,
-        "volunteerId": volunteer_id,
     }
 
 
