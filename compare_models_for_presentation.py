@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 import matplotlib.pyplot as plt
 
@@ -10,27 +12,23 @@ try:
     from xgboost import XGBRegressor
 
     XGBOOST_AVAILABLE = True
-except Exception:
+except ImportError:
     XGBOOST_AVAILABLE = False
 
 
-DATA_FILE = "historical_matches_features.csv"
-TARGET_COL = "target_rating_score"
+BASE_DIR = Path(__file__).resolve().parent
+DATA_FILE = BASE_DIR / "historical_matches_features.csv"
+TARGET_COLUMN = "target_rating_score"
 
+OUTPUT_MODEL_COMPARISON = BASE_DIR / "model_comparison_results.csv"
+OUTPUT_FEATURE_IMPORTANCE = BASE_DIR / "feature_importance_top25.csv"
+OUTPUT_MAE_BY_HELP_TYPE = BASE_DIR / "mae_by_help_type.csv"
 
-df = pd.read_csv(DATA_FILE)
+GRAPH_MODEL_COMPARISON = BASE_DIR / "graph_model_comparison_mae.png"
+GRAPH_FEATURE_IMPORTANCE = BASE_DIR / "graph_feature_importance_top25.png"
+GRAPH_MAE_BY_HELP_TYPE = BASE_DIR / "graph_mae_by_help_type.png"
 
-print("Dataset loaded")
-print("Rows:", len(df))
-print("Columns:", len(df.columns))
-
-# Keep group columns for later analysis
-group_help_type = df["help_type"] if "help_type" in df.columns else None
-group_urgency = df["urgency"] if "urgency" in df.columns else None
-
-# Remove non-feature columns
-drop_cols = [
-    TARGET_COL,
+ID_AND_TEXT_COLUMNS = [
     "match_id",
     "request_id",
     "requester_id",
@@ -42,145 +40,163 @@ drop_cols = [
     "notes",
 ]
 
-drop_cols = [col for col in drop_cols if col in df.columns]
 
-X = df.drop(columns=drop_cols)
-y = df[TARGET_COL]
+def load_dataset():
+    """
+    טוענת את קובץ הפיצ׳רים ששימש להשוואת המודלים.
+    """
+    df = pd.read_csv(DATA_FILE)
 
-# Convert categorical columns to numeric
-X = pd.get_dummies(X, drop_first=True)
+    if TARGET_COLUMN not in df.columns:
+        raise ValueError(f"Missing target column: {TARGET_COLUMN}")
 
-# Fill missing values
-X = X.fillna(0)
+    return df
 
-X_train, X_test, y_train, y_test, idx_train, idx_test = train_test_split(
-    X,
-    y,
-    df.index,
-    test_size=0.2,
-    random_state=42,
-)
 
-models = {
-    "Decision Tree": DecisionTreeRegressor(
-        max_depth=5,
+def prepare_dataset(df):
+    """
+    מפרידה בין פיצ׳רים לעמודת המטרה ומסירה עמודות מזהים וטקסט חופשי.
+    """
+    drop_columns = [col for col in ID_AND_TEXT_COLUMNS if col in df.columns]
+
+    X = df.drop(columns=drop_columns + [TARGET_COLUMN])
+    y = df[TARGET_COLUMN]
+
+    X = pd.get_dummies(X, drop_first=True)
+    X = X.fillna(0)
+
+    return X, y
+
+
+def split_dataset(X, y, df):
+    """
+    מחלקת את הדאטה לאימון ובדיקה ושומרת גם את האינדקסים לצורך ניתוח לפי סוג בקשה.
+    """
+    return train_test_split(
+        X,
+        y,
+        df.index,
+        test_size=0.2,
         random_state=42,
-    ),
-    "Random Forest": RandomForestRegressor(
-        n_estimators=100,
-        max_depth=6,
-        random_state=42,
-    ),
-}
-
-if XGBOOST_AVAILABLE:
-    models["XGBoost"] = XGBRegressor(
-        n_estimators=120,
-        max_depth=4,
-        learning_rate=0.08,
-        subsample=0.9,
-        colsample_bytree=0.9,
-        random_state=42,
-        objective="reg:squarederror",
     )
-else:
-    print("XGBoost is not installed. Run: pip install xgboost")
 
 
-results = []
-predictions = {}
+def create_models():
+    """
+    מגדירה את המודלים שנבדקו בפרויקט.
+    """
+    models = {
+        "Decision Tree": DecisionTreeRegressor(
+            max_depth=5,
+            random_state=42,
+        ),
+        "Random Forest": RandomForestRegressor(
+            n_estimators=100,
+            max_depth=6,
+            random_state=42,
+        ),
+    }
 
-for name, model in models.items():
-    model.fit(X_train, y_train)
-    preds = model.predict(X_test)
+    if XGBOOST_AVAILABLE:
+        models["XGBoost"] = XGBRegressor(
+            n_estimators=120,
+            max_depth=4,
+            learning_rate=0.08,
+            subsample=0.9,
+            colsample_bytree=0.9,
+            random_state=42,
+            objective="reg:squarederror",
+        )
 
-    mae = mean_absolute_error(y_test, preds)
-    mse = mean_squared_error(y_test, preds)
-    rmse = mse**0.5
-    r2 = r2_score(y_test, preds)
+    return models
 
-    results.append(
+
+def evaluate_models(models, X_train, X_test, y_train, y_test):
+    """
+    מאמנת את המודלים ומחשבת MAE, RMSE ו־R2 לכל מודל.
+    """
+    results = []
+    predictions = {}
+
+    for model_name, model in models.items():
+        model.fit(X_train, y_train)
+        predicted_values = model.predict(X_test)
+
+        mae = mean_absolute_error(y_test, predicted_values)
+        mse = mean_squared_error(y_test, predicted_values)
+        rmse = mse**0.5
+        r2 = r2_score(y_test, predicted_values)
+
+        results.append(
+            {
+                "model": model_name,
+                "MAE": round(mae, 4),
+                "RMSE": round(rmse, 4),
+                "R2": round(r2, 4),
+            }
+        )
+
+        predictions[model_name] = predicted_values
+
+    results_df = pd.DataFrame(results)
+    results_df.to_csv(OUTPUT_MODEL_COMPARISON, index=False)
+
+    return results_df, predictions
+
+
+def save_model_comparison_graph(results_df):
+    """
+    יוצרת גרף השוואת מודלים לפי MAE.
+    """
+    plt.figure(figsize=(8, 5))
+    plt.bar(results_df["model"], results_df["MAE"])
+    plt.title("Model Comparison by MAE")
+    plt.xlabel("Model")
+    plt.ylabel("MAE - Lower is Better")
+    plt.tight_layout()
+    plt.savefig(GRAPH_MODEL_COMPARISON, dpi=200)
+    plt.close()
+
+
+def save_decision_tree_feature_importance(models, feature_names):
+    """
+    שומרת ומציגה את 25 הפיצ׳רים המשפיעים ביותר במודל Decision Tree.
+    """
+    decision_tree = models["Decision Tree"]
+
+    feature_importance = pd.DataFrame(
         {
-            "model": name,
-            "MAE": round(mae, 4),
-            "RMSE": round(rmse, 4),
-            "R2": round(r2, 4),
+            "feature": feature_names,
+            "importance": decision_tree.feature_importances_,
         }
     )
 
-    predictions[name] = preds
+    feature_importance = feature_importance.sort_values(
+        by="importance",
+        ascending=False,
+    )
 
-results_df = pd.DataFrame(results)
-results_df.to_csv("model_comparison_results.csv", index=False)
+    feature_importance.head(25).to_csv(OUTPUT_FEATURE_IMPORTANCE, index=False)
 
-print("\nMODEL COMPARISON")
-print(results_df)
+    top_features = feature_importance.head(25).sort_values(
+        by="importance",
+        ascending=True,
+    )
 
-
-# ==============================
-# Graph 1: Model Comparison by MAE
-# ==============================
-
-plt.figure(figsize=(8, 5))
-plt.bar(results_df["model"], results_df["MAE"])
-plt.title("Model Comparison by MAE")
-plt.xlabel("Model")
-plt.ylabel("MAE - Lower is Better")
-plt.tight_layout()
-plt.savefig("graph_model_comparison_mae.png", dpi=200)
-plt.close()
-
-
-# ==============================
-# Graph 2: Top 25 Feature Importance
-# Decision Tree model
-# ==============================
-
-decision_tree = models["Decision Tree"]
-
-feature_importance = pd.DataFrame(
-    {
-        "feature": X.columns,
-        "importance": decision_tree.feature_importances_,
-    }
-)
-
-feature_importance = feature_importance.sort_values(
-    by="importance",
-    ascending=False,
-)
-
-feature_importance.to_csv("feature_importance_top25.csv", index=False)
-
-top_features = feature_importance.head(25).sort_values(
-    by="importance",
-    ascending=True,
-)
-
-plt.figure(figsize=(9, 8))
-plt.barh(top_features["feature"], top_features["importance"])
-plt.title("Top 25 Feature Importance - Decision Tree")
-plt.xlabel("Importance")
-plt.ylabel("Feature")
-plt.tight_layout()
-plt.savefig("graph_feature_importance_top25.png", dpi=220)
-plt.close()
-
-
-# ==============================
-# Graph 3: Prediction Error by Help Type
-# using Decision Tree
-# ==============================
-
-saved_help_type_graph = False
-
-test_df = df.loc[idx_test].copy()
-test_df["true_score"] = y_test.values
-test_df["predicted_score"] = predictions["Decision Tree"]
-test_df["absolute_error"] = abs(test_df["true_score"] - test_df["predicted_score"])
+    plt.figure(figsize=(9, 8))
+    plt.barh(top_features["feature"], top_features["importance"])
+    plt.title("Top 25 Feature Importance - Decision Tree")
+    plt.xlabel("Importance")
+    plt.ylabel("Feature")
+    plt.tight_layout()
+    plt.savefig(GRAPH_FEATURE_IMPORTANCE, dpi=220)
+    plt.close()
 
 
 def detect_help_type(row):
+    """
+    מזהה את סוג הבקשה לצורך ניתוח שגיאת חיזוי לפי קטגוריות.
+    """
     if "help_type" in row and pd.notna(row["help_type"]):
         return str(row["help_type"])
 
@@ -202,64 +218,87 @@ def detect_help_type(row):
     return "Other"
 
 
-test_df["help_type_group"] = test_df.apply(detect_help_type, axis=1)
+def save_prediction_error_by_help_type(df, y_test, idx_test, predictions):
+    """
+    מחשבת ושומרת את שגיאת החיזוי של Decision Tree לפי סוג בקשת עזרה.
+    """
+    test_df = df.loc[idx_test].copy()
 
-mae_by_help_type = (
-    test_df.groupby("help_type_group", observed=True)
-    .agg(
-        MAE=("absolute_error", "mean"),
-        cases=("absolute_error", "count"),
-        avg_true_score=("true_score", "mean"),
-        avg_predicted_score=("predicted_score", "mean"),
-    )
-    .reset_index()
-)
+    test_df["true_score"] = y_test.values
+    test_df["predicted_score"] = predictions["Decision Tree"]
+    test_df["absolute_error"] = (
+        test_df["true_score"] - test_df["predicted_score"]
+    ).abs()
 
-mae_by_help_type["MAE"] = mae_by_help_type["MAE"].round(4)
-mae_by_help_type["avg_true_score"] = mae_by_help_type["avg_true_score"].round(4)
-mae_by_help_type["avg_predicted_score"] = mae_by_help_type["avg_predicted_score"].round(
-    4
-)
+    test_df["help_type_group"] = test_df.apply(detect_help_type, axis=1)
 
-# Sort from lowest error to highest error
-mae_by_help_type = mae_by_help_type.sort_values(by="MAE", ascending=True)
-
-mae_by_help_type.to_csv("mae_by_help_type.csv", index=False)
-
-plt.figure(figsize=(9, 5))
-
-plt.bar(
-    mae_by_help_type["help_type_group"],
-    mae_by_help_type["MAE"],
-)
-
-plt.title("Prediction Error by Help Type")
-plt.xlabel("Help Type")
-plt.ylabel("MAE - Lower is Better")
-
-for i, row in mae_by_help_type.iterrows():
-    plt.text(
-        list(mae_by_help_type.index).index(i),
-        row["MAE"],
-        f'n={int(row["cases"])}',
-        ha="center",
-        va="bottom",
+    mae_by_help_type = (
+        test_df.groupby("help_type_group", observed=True)
+        .agg(
+            MAE=("absolute_error", "mean"),
+            cases=("absolute_error", "count"),
+            avg_true_score=("true_score", "mean"),
+            avg_predicted_score=("predicted_score", "mean"),
+        )
+        .reset_index()
     )
 
-plt.xticks(rotation=20)
-plt.tight_layout()
-plt.savefig("graph_mae_by_help_type.png", dpi=220)
-plt.close()
+    mae_by_help_type["MAE"] = mae_by_help_type["MAE"].round(4)
+    mae_by_help_type["avg_true_score"] = mae_by_help_type["avg_true_score"].round(4)
+    mae_by_help_type["avg_predicted_score"] = mae_by_help_type[
+        "avg_predicted_score"
+    ].round(4)
 
-saved_help_type_graph = True
+    mae_by_help_type = mae_by_help_type.sort_values(by="MAE", ascending=True)
+    mae_by_help_type.to_csv(OUTPUT_MAE_BY_HELP_TYPE, index=False)
+
+    plt.figure(figsize=(9, 5))
+    plt.bar(mae_by_help_type["help_type_group"], mae_by_help_type["MAE"])
+    plt.title("Prediction Error by Help Type")
+    plt.xlabel("Help Type")
+    plt.ylabel("MAE - Lower is Better")
+
+    for index, row in mae_by_help_type.iterrows():
+        position = list(mae_by_help_type.index).index(index)
+        plt.text(
+            position,
+            row["MAE"],
+            f'n={int(row["cases"])}',
+            ha="center",
+            va="bottom",
+        )
+
+    plt.xticks(rotation=20)
+    plt.tight_layout()
+    plt.savefig(GRAPH_MAE_BY_HELP_TYPE, dpi=220)
+    plt.close()
 
 
-print("\nSaved files:")
-print("- model_comparison_results.csv")
-print("- graph_model_comparison_mae.png")
-print("- feature_importance_top25.csv")
-print("- graph_feature_importance_top25.png")
+def main():
+    df = load_dataset()
+    X, y = prepare_dataset(df)
 
-if saved_help_type_graph:
-    print("- mae_by_help_type.csv")
-    print("- graph_mae_by_help_type.png")
+    X_train, X_test, y_train, y_test, idx_train, idx_test = split_dataset(X, y, df)
+
+    models = create_models()
+    results_df, predictions = evaluate_models(
+        models,
+        X_train,
+        X_test,
+        y_train,
+        y_test,
+    )
+
+    save_model_comparison_graph(results_df)
+    save_decision_tree_feature_importance(models, X.columns)
+    save_prediction_error_by_help_type(df, y_test, idx_test, predictions)
+
+    print("Model comparison completed")
+    print(results_df.to_string(index=False))
+
+    if not XGBOOST_AVAILABLE:
+        print("Note: XGBoost is not installed, so it was skipped.")
+
+
+if __name__ == "__main__":
+    main()
