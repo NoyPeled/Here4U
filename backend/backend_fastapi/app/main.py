@@ -403,14 +403,6 @@ def get_admin_stats():
     }
 
 
-@app.get("/firestore-test")
-def firestore_test():
-    db = init_firestore()
-    doc_ref = db.collection("tests").document("hello")
-    doc_ref.set({"msg": "Hello from FastAPI!", "ok": True})
-    return {"ok": True, "written_to_firestore": "tests/hello"}
-
-
 @app.post("/help-request")
 def create_help_request(req: HelpRequest):
     db = init_firestore()
