@@ -25,14 +25,14 @@ load_dotenv()
 
 app = FastAPI()
 
-# ✅ CORS - כדי שהפרונט (localhost:5173) יוכל לדבר עם הבקנד (8000)
+# CORS הגדרת
+# כדי לאפשר לקריאות מהפרונטד להגיע אל הבקנד
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
         "http://192.168.1.119:5173",
-        "https://movements-trying-spec-powerseller.trycloudflare.com",
     ],
     allow_origin_regex=r"https://.*\.trycloudflare\.com",
     allow_credentials=True,
@@ -128,11 +128,10 @@ class UpdateRequestStatus(BaseModel):
 # ====== פונקציות עזר ======
 def haversine_km(lat1, lng1, lat2, lng2):
     """
-    Calculate the geographic distance in kilometers between two GPS coordinates.
-
-    The system uses the Haversine formula instead of an external maps API.
-    This keeps the prototype independent from paid external services and allows
-    the matching engine to calculate distance directly from latitude/longitude values.
+    מחשבת מרחק בקילומטרים בין 2 נקודות ג'יפיאס לפי קו רוחב וקו אורך
+    בפרויקט נעשה שימוש בנוסחאת
+    Haversine
+    במקום בשירות מפות חיצוני
     """
     R = 6371.0
     phi1 = math.radians(lat1)
@@ -150,7 +149,7 @@ def haversine_km(lat1, lng1, lat2, lng2):
 
 def validate_coordinates(lat, lng, source_name="location"):
     """
-    Validate latitude and longitude values before using them in distance calculation.
+    בודקת שקואורדינטות המיקום קיימות, מספריות ובטווח חוקי.
     """
     if lat is None or lng is None:
         raise ValueError(f"{source_name} is missing latitude or longitude")
@@ -172,7 +171,7 @@ def validate_coordinates(lat, lng, source_name="location"):
 
 def get_urgency_numeric(urgency):
     """
-    Convert textual urgency values from the UI into numeric values for the model.
+    ממירה רמת דחיפות מטקסט לערך מספרי עבור מודל ההתאמה.
     """
     urgency_map = {
         "low": 1,
@@ -190,7 +189,7 @@ def get_urgency_numeric(urgency):
 
 def is_help_type_supported(request_help_type, volunteer_help_types):
     """
-    Check whether the volunteer supports the requested help type.
+    בודקת אם סוג העזרה המבוקש נמצא בתחומי ההתנדבות של המתנדב.
     """
     request_value = str(request_help_type or "other").strip().lower()
     volunteer_values = [
@@ -212,8 +211,7 @@ def build_match_reason(
     request_hour,
 ):
     """
-    Build a short human-readable explanation for the admin.
-    The explanation is based on business rules and helps make the AI score understandable.
+    בונה הסבר קצר לציון ההתאמה שמוצג למנהל המערכת.
     """
     reason = []
 
@@ -303,8 +301,8 @@ def build_model_features(
 
 def predict_match_score(feature_dict):
     """
-    Run the trained ML model on a single feature dictionary.
-    If prediction fails, the API returns a neutral score instead of crashing the demo.
+    מריצה את מודל ההתאמה על סט פיצ׳רים של בקשה ומתנדב.
+    במקרה של שגיאה מוחזר ציון ניטרלי כדי לא להפיל את הדמו.
     """
     model_input = pd.DataFrame([feature_dict])
     model_input = model_input.reindex(columns=model_columns, fill_value=0)
@@ -318,10 +316,8 @@ def predict_match_score(feature_dict):
 
 def apply_score_adjustments(ai_score, d_km, urgency, help_type, request_id):
     """
-    Apply deterministic post-processing rules to the model score.
-
-    These adjustments are not random. They help the prototype reflect practical
-    matching considerations such as distance, urgency and help type.
+     מבצעת התאמות קבועות לציון לפי מרחק, דחיפות וסוג עזרה.
+    ההתאמות אינן אקראיות, כדי שהדמו יישאר יציב
     """
     urgency_value = str(urgency or "").strip().lower()
     help_type_value = str(help_type or "").strip().lower()
@@ -597,11 +593,8 @@ def update_request_status(payload: UpdateRequestStatus):
 @app.get("/matches/{volunteerId}")
 def get_matches(volunteerId: str):
     """
-    Return ranked help requests for a specific volunteer.
-
-    The endpoint loads the volunteer data, validates the last known location,
-    calculates distance and matching features for each open request, runs the
-    trained model and returns the requests sorted by AI score.
+    מחזירה למתנדב בקשות פתוחות מדורגות לפי ציון התאמה.
+    עבור כל בקשה מחושבים מרחק, פיצ׳רים, ציון מודל והסבר קצר.
     """
     try:
         db = init_firestore()
