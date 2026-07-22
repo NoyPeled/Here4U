@@ -415,7 +415,7 @@ for match_index in range(1, NUM_ROWS + 1):
         and cancel_rate > 0.25
     ):
         score -= 0.18
-    # רעש כדי שזה לא ייראה מלאכותי
+    # הוספת שונות קטנה כדי לדמות נתוני שטח
     score += random.uniform(-0.14, 0.14)
 
     # חריגים חיוביים
@@ -457,7 +457,7 @@ for match_index in range(1, NUM_ROWS + 1):
 raw_df = pd.DataFrame(raw_rows)
 
 # ==========================================
-# Add real SAHI cases
+# real SAHI cases
 # ==========================================
 
 real_df = pd.read_csv("real_sahi_cases.csv")
@@ -491,7 +491,7 @@ real_df = real_df.rename(
 
 # חיבור הדאטה האמיתי לסינתטי
 raw_df = pd.concat([raw_df, real_df], ignore_index=True)
-print("RAW ROWS AFTER COMBINE:", len(raw_df))
+print(f"Number of raw rows after combining data: {len(raw_df)}")
 
 # ==========================================
 # Feature Engineering
@@ -648,7 +648,7 @@ features_df = pd.DataFrame(feature_rows)
 raw_df.to_csv("historical_matches_raw.csv", index=False)
 features_df.to_csv("historical_matches_features.csv", index=False)
 
-print("Advanced behavioral synthetic data generated successfully!")
-print("Rows:", len(features_df))
-print("Saved: historical_matches_raw.csv")
-print("Saved: historical_matches_features.csv")
+print("Historical dataset and feature dataset were generated successfully.")
+print(f"Rows: {len(features_df)}")
+print("Saved file: historical_matches_raw.csv")
+print("Saved file: historical_matches_features.csv")
