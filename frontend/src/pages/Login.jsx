@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+const ADMIN_CODE = import.meta.env.VITE_DEMO_ADMIN_CODE || "";
+const VOLUNTEER_CODE = import.meta.env.VITE_DEMO_VOLUNTEER_CODE || "";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -20,9 +22,6 @@ export default function Login() {
       alert("יש להזין מספר טלפון");
       return;
     }
-
-    const ADMIN_CODE = "here4u-admin-2026";
-    const VOLUNTEER_CODE = "here4u-volunteer-2026";
 
     if (role === "admin" && adminCode.trim() !== ADMIN_CODE) {
       alert("קוד מנהל שגוי");

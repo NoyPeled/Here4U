@@ -1,13 +1,4 @@
-const LOCAL_API_BASE = "http://127.0.0.1:8000";
-
-const PHONE_API_BASE =
-  "https://serves-images-clothes-organised.trycloudflare.com";
-
-const API_BASE =
-  window.location.hostname === "localhost" ||
-  window.location.hostname === "127.0.0.1"
-    ? LOCAL_API_BASE
-    : PHONE_API_BASE;
+import { API_BASE } from "./config";
 
 export async function createHelpRequest(payload) {
   const res = await fetch(`${API_BASE}/help-request`, {

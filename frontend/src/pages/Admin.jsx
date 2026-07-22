@@ -1,17 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
-
-const LOCAL_API_BASE = "http://127.0.0.1:8000";
-
-const PHONE_API_BASE =
-  "https://serves-images-clothes-organised.trycloudflare.com";
-
-const API_BASE =
-  window.location.hostname === "localhost" ||
-  window.location.hostname === "127.0.0.1"
-    ? LOCAL_API_BASE
-    : PHONE_API_BASE;
-const volunteerId = "demo-volunteer-1";
+import { API_BASE } from "../api/config";
 
 export default function Admin() {
   const role = localStorage.getItem("role");
